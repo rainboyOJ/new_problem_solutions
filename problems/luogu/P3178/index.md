@@ -5,13 +5,19 @@ title: "[HAOI2015] 树上操作"
 description: "把「点到根路径和」倒过来算成每次修改对询问的贡献：单点加变成子树区间加常数，子树加拆成 a·dep[x] 与常数两项，DFS 序上两棵「区间加、单点查」树状数组即可。核心是点对子树的贡献，DFS 序差分数组的前缀和求出单点被贡献的值。"
 difficulty: "提高+/省选-"
 date: 2026-07-17 02:00
-updated: 2026-10-27 09:35
+updated: 2026-11-18 15:35
 toc: true
 tags: ["DFS序", "树状数组", "差分", "贡献法", "树链剖分", "括号序", "python"]
 favorite: true
 favorite_reason: "把「根路径和」倒过来算成修改对询问的贡献，对偶视角的好入口"
 categories: []
+showAtRbook:
+  - "rbook1:dfs_order"
+  - "rbook1:bit_range_add_point_query"
 pre:
+  - oj: "luogu"
+    problem_id: "P3368"
+    reason: "B 的主解利用树状数组维护差分数组实现区间加与单点查，其核心数据结构正是 A 中的差分树状数组模板，在此基础上叠加 DFS 序将树上子树拍平为连续区间以及贡献法思想。"
   - oj: "roj"
     problem_id: "3110"
     reason: "B 的解法三（main3.cpp）直接用 A 教的「双树状数组维护差分：区间加改 l、r+1 两端点，前缀和用 (x+1)Σd-Σj·d」这一步骤（RangeFenwick::range_add/prefix_sum 与 A 的 bit1/bit2 公式同构），只是在其上叠加 A 未教的 DFS 序与树链剖分，把子树加、根路径和映射成数组区间加/区间和后调用该模板。"

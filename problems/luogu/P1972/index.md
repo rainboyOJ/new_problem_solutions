@@ -5,10 +5,12 @@ difficulty: "提高"
 title: "[SDOI2009] HH 的项链"
 description: "按右端点离线处理询问，用树状数组只保留每种颜色在当前前缀中的最后出现位置。"
 date: 2026-06-22 23:16
-updated: 2026-10-07 12:15
+updated: 2026-11-18 15:35
 toc: true
 tags: ["离线", "树状数组", "数据结构"]
 categories: []
+showAtRbook:
+  - "rbook1:bit"
 pre:
   - oj: "luogu"
     problem_id: "P3374"

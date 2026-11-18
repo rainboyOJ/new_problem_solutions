@@ -5,12 +5,14 @@ title: "[GZOI2017] 配对统计"
 description: "按值排序发现好配对只产生在相邻位置之间，转成二维偏序用离线 Fenwick 查询。"
 difficulty: "提高"
 date: 2026-07-16 21:00
-updated: 2026-08-11 13:08
+updated: 2026-11-18 15:35
 toc: true
 tags: ["离线查询", "二维偏序", "树状数组", "最近邻", "python"]
 favorite: true
 favorite_reason: "把区间内的配对计数问题转成二维偏序点查询，是区间统计建模的经典思路"
 categories: []
+showAtRbook:
+  - "rbook1:bit"
 pre:
   - oj: "luogu"
     problem_id: "P1972"

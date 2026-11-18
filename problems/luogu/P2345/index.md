@@ -5,16 +5,22 @@ title: "[USACO04OPEN] MooFest G"
 description: "按 v 排序消掉 max，每头牛只与前面牛配对，两个树状数组维护坐标数量与坐标和。"
 difficulty: "入门"
 date: 2026-08-05 14:35
-updated: 2026-10-07 12:15
+updated: 2026-11-18 15:29
 toc: true
 tags: ["树状数组", "排序", "前缀和"]
 favorite: false
 favorite_reason: ""
 categories: []
+showAtRbook:
+  - "rbook1:bit"
+  - "rbook1:bit_inversion"
 pre:
   - oj: "luogu"
     problem_id: "P3374"
     reason: "B 沿用 A 的树状数组单点修改与前缀和查询模板维护数量、坐标和，再叠加按听力排序消掉 max 与绝对值拆左右"
+  - oj: "luogu"
+    problem_id: "P1908"
+    reason: "逆序对是最基础的二维偏序扫描，掌握排序后推进一维、用树状数组统计另一维前缀信息的思想，本题在此基础上用双树状数组分别维护数量与坐标和"
 common: []
 recommend: []
 source: https://www.luogu.com.cn/problem/P2345
