@@ -9,6 +9,7 @@ updated: 2026-10-07 10:45
 toc: true
 tags: ["二分答案", "贪心", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common:
   - oj: "OpenJ_Bailian"
@@ -53,6 +54,10 @@ source: https://www.luogu.com.cn/problem/P1182
 ### 代码
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[max_a, sum]` 上用 `while (l <= r)` 随手记账求最小可行最大段和。
+
+@include-code(./main-bs2.cpp, cpp)
 
 Python 教学版本：
 

@@ -9,6 +9,7 @@ updated: 2026-08-14 20:03
 toc: true
 tags: ["二分答案", "贪心", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common: []
 recommend: []
@@ -46,6 +47,10 @@ $$
 @include-code(./main.py, python)
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[1, max_gap]` 上用 `while (l <= r)` 随手记账求最小可行最大间距。
+
+@include-code(./main-bs2.cpp, cpp)
 
 ### 复杂度
 

@@ -3,7 +3,7 @@ oj: "codeforces"
 problem_id: "1385E"
 title: "Directing Edges"
 description: ""
-difficulty: "未知"
+difficulty: "2000"
 date: 2026-11-08 16:17
 updated: 2026-11-08 16:17
 toc: true
@@ -16,7 +16,7 @@ rbookLinks: []
 pre: []
 common: []
 recommend: []
-source: https://vjudge.net/problem/CodeForces-1385E
+source: "https://vjudge.net/problem/CodeForces-1385E#author=translator:1281309:zh"
 ---
 
 [[TOC]]

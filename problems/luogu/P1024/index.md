@@ -151,6 +151,12 @@ print(*(f"{root:.2f}" for root in roots))
 
 @include-code(./main.cpp, cpp)
 
+#### C++17 闭区间记账法
+
+对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/) 的实数域二分写法，在每个长度为 1 的闭区间上用 `ans = mid` 随手记账收敛到实根：
+
+@include-code(./main-bs2.cpp, cpp)
+
 #### Python 正解
 
 @include-code(./main.py, python)

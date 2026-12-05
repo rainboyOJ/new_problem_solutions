@@ -1,29 +1,36 @@
 # 1385E Directing Edges
 
-- Time limit: 3 seconds
-- Memory limit: 256 megabytes
-
 ## 题目描述
 
-You are given a graph consisting of $n$ vertices and $m$ edges. It is not guaranteed that the given graph is connected. Some edges are already directed and you can't change their direction. Other edges are undirected and you have to choose some direction for all these edges.
+给你一个图，包含 $n$ 个顶点和 $m$ 条边。这个图不一定是连通的。有些边已经是有向的，方向不能改；其他边是无向的，你需要给这些无向边指定一个方向。
 
-You have to direct undirected edges in such a way that the resulting graph is directed and acyclic (i.e. the graph with all edges directed and having no directed cycles). Note that you have to direct all undirected edges.
+你的任务是给所有无向边指向一个方向，使得最终的图是有向无环图（也就是所有边都有方向，且不存在有向环）。注意，所有无向边都必须被指向。
 
-You have to answer $t$ independent test cases.
+你需要回答 $t$ 个独立的测试用例。
 
 ## 输入格式
 
-The first line of the input contains one integer $t$ ($1 \le t \le 2 \cdot 10^4$) — the number of test cases. Then $t$ test cases follow.
+第一行一个整数 $t$ （$1 \le t \le 2 \cdot 10^4$）——测试用例数量。接下来是 $t$ 组测试数据。
 
-The first line of the test case contains two integers $n$ and $m$ ($2 \le n \le 2 \cdot 10^5$, $1 \le m \le min(2 \cdot 10^5, \frac{n(n-1)}{2})$) — the number of vertices and the number of edges in the graph, respectively.
+每组测试数据第一行包含两个整数 $n$ 和 $m$ （$2 \le n \le 2 \cdot 10^5$, $1 \le m \le min(2 \cdot 10^5, \frac{n(n-1)}{2})$）——图的顶点数和边数。
 
-The next $m$ lines describe edges of the graph. The $i$-th edge is described with three integers $t_i$, $x_i$ and $y_i$ ($t_i \in [0; 1]$, $1 \le x_i, y_i \le n$) — the type of the edge ($t_i = 0$ if the edge is undirected and $t_i = 1$ if the edge is directed) and vertices this edge connects (the undirected edge connects vertices $x_i$ and $y_i$ and directed edge is going from the vertex $x_i$ to the vertex $y_i$). It is guaranteed that the graph do not contain self-loops (i.e. edges from the vertex to itself) and multiple edges (i.e. for each pair ($x_i, y_i$) there are no other pairs ($x_i, y_i$) or ($y_i, x_i$)).
+接下来 $m$ 行，每行三个整数 $t_i$, $x_i$, $y_i$ （$t_i \in [0; 1]$, $1 \le x_i, y_i \le n$），表示第 $i$ 条边的类型和连接的顶点。若 $t_i = 0$，表示无向边，连接顶点 $x_i$ 和 $y_i$；若 $t_i = 1$，表示有向边，方向从顶点 $x_i$ 指向顶点 $y_i$。保证图中没有自环（即边的两个端点不相同），也没有重边（即对于每对顶点 ($x_i, y_i$)，不存在另一条边是 ($x_i, y_i$) 或 ($y_i, x_i$)）。
 
-It is guaranteed that both sum $n$ and sum $m$ do not exceed $2 \cdot 10^5$ ($\sum n \le 2 \cdot 10^5$; $\sum m \le 2 \cdot 10^5$).
+保证所有测试用例中顶点数和边数的总和分别不超过 $2 \cdot 10^5$ （$\sum n \le 2 \cdot 10^5$; $\sum m \le 2 \cdot 10^5$）。
 
 ## 输出格式
 
-For each test case print the answer — "`NO`" if it is impossible to direct undirected edges in such a way that the resulting graph is directed and acyclic, otherwise print "`YES`" on the first line and $m$ lines describing edges of the resulted directed acyclic graph (in any order). Note that you cannot change the direction of the already directed edges. If there are several answers, you can print any.
+对每个测试用例，输出答案——如果无法给无向边指向使得图变成有向无环图，输出 "NO"。否则，第一行输出 "YES"，接下来 $m$ 行描述最终有向无环图的边（顺序不限）。注意，已经有方向的边方向不能改。如果有多种答案，输出任意一种即可。
+
+## 说明
+
+示例中第二个测试用例的解释：
+
+*
+
+示例中第三个测试用例的解释：
+
+*
 
 ## 输入输出样例 #1
 
@@ -72,13 +79,3 @@ YES
 2 4
 NO
 ```
-
-## 说明
-
-Explanation of the second test case of the example:
-
-![](https://espresso.codeforces.com/1b31040120defba31411414ddf5e16120829b817.png)
-
-Explanation of the third test case of the example:
-
-![](https://espresso.codeforces.com/f95f0b5e39e049d354e693b59ac8109653e247a2.png)

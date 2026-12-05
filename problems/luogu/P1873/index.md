@@ -9,6 +9,7 @@ updated: 2026-10-27 20:50
 toc: true
 tags: ["二分答案", "模拟", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common:
   - oj: "noi_openjudge"
@@ -85,6 +86,10 @@ rbook《二分查找》文章中把这类问题归为“二分答案”：直接
 ### 代码
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[0, max_h]` 上用 `while (l <= r)` 随手记账求最大合法高度，无需 `max_h + 1` 虚拟失败位置。
+
+@include-code(./main-bs2.cpp, cpp)
 
 Python 教学版本：
 

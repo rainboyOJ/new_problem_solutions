@@ -9,6 +9,7 @@ updated: 2026-10-02 18:55
 toc: true
 tags: ["二分答案", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common:
   - oj: "POJ"
@@ -64,6 +65,10 @@ source: https://www.luogu.com.cn/problem/P2440
 ### 代码
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在闭区间 `[1, max_len]` 上用 `while (l <= r)` 随手记账求最大合法切割长度，无解时保持初值 `0`。
+
+@include-code(./main-bs2.cpp, cpp)
 
 Python 教学版本：
 

@@ -9,6 +9,7 @@ updated: 2026-10-07 10:45
 toc: true
 tags: ["二分答案", "贪心", "排序"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common:
   - oj: "usaco"
@@ -85,6 +86,10 @@ source: https://www.luogu.com.cn/problem/P1824
 ### 代码
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在闭区间 `[0, x[n] - x[1]]` 上用 `while (l <= r)` 随手记账求最大最近距离。
+
+@include-code(./main-bs2.cpp, cpp)
 
 ### 复杂度
 

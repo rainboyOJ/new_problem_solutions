@@ -9,6 +9,7 @@ updated: 2026-10-07 12:15
 toc: true
 tags: ["二分", "排序", "模拟", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre:
 common:
   - oj: "luogu"
@@ -80,6 +81,10 @@ rbook《二分查找》文章中把这类问题归为“最近元素”：先用
 C++ 实现，使用 rbook《二分查找》模板的 `first_true` 加双哨兵：
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[1, m]` 上分别用模型 A 找第一个 `>= score`、模型 B 找最后一个 `<= score`，无需 `a[0]` 与 `a[m + 1]` 虚拟哨兵。
+
+@include-code(./main-bs2.cpp, cpp)
 
 ### STL 写法
 

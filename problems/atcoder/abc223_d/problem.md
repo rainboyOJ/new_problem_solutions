@@ -1,34 +1,44 @@
-# D - Restricted Permutation
+# Restricted Permutation
 
 ## 题目描述
 
-Among the sequences $P$ that are permutations of $(1, 2, \dots, N)$ and satisfy the condition below, find the lexicographically smallest sequence.
-- For each $i = 1, \dots, M$, $A_i$ appears earlier than $B_i$ in $P$.
-If there is no such $P$, print -1.
+在所有满足以下条件的$(1, 2, \dots, N)$排列序列$P$中，找出字典序最小的那个序列。
 
-## 说明/提示
+- 对于每个$i = 1, \dots, M$，$A_i$在序列$P$中的出现位置必须早于$B_i$。
+
+如果不存在这样的序列$P$，则输出`-1`。
+
+## 约束
 
 - $2 \leq N \leq 2 \times 10^5$
+
 - $1 \leq M \leq 2 \times 10^5$
+
 - $1 \leq A_i, B_i \leq N$
+
 - $A_i \neq B_i$
-- All values in input are integers.
+
+- 输入中的所有数值均为整数。
 
 ## 输入格式
 
-Input is given from Standard Input in the following format:
+从标准输入按以下格式获取输入数据：
+
+```
 $N$ $M$
 $A_1$ $B_1$
 $\vdots$
 $A_M$ $B_M$
+```
 
 ## 输出格式
 
-Print the answer.
+输出答案。
 
 ## 输入输出样例 #1
 
 ### 输入 #1
+
 ```
 4 3
 2 1
@@ -37,6 +47,7 @@ Print the answer.
 ```
 
 ### 输出 #1
+
 ```
 2 1 3 4
 ```
@@ -44,6 +55,7 @@ Print the answer.
 ## 输入输出样例 #2
 
 ### 输入 #2
+
 ```
 2 3
 1 2
@@ -52,6 +64,13 @@ Print the answer.
 ```
 
 ### 输出 #2
+
 ```
 -1
 ```
+
+## 样例说明
+
+共有五个满足条件的排列$P$：$(2, 1, 3, 4), (2, 3, 1, 4), (2, 3, 4, 1), (3, 2, 1, 4), (3, 2, 4, 1)$。其中字典序最小的是$(2, 1, 3, 4)$。
+
+不存在满足条件的排列$P$。

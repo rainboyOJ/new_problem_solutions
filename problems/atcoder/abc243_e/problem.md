@@ -1,39 +1,59 @@
-# E - Edge Deletion
+# Edge Deletion
 
 ## 题目描述
 
-You are given a simple connected undirected graph with $N$ vertices and $M$ edges.
-Edge $i$ connects Vertex $A_i$ and Vertex $B_i$, and has a length of $C_i$.
-Let us delete some number of edges while satisfying the conditions below. Find the maximum number of edges that can be deleted.
-- The graph is still connected after the deletion.
-- For every pair of vertices $(s, t)$, the distance between $s$ and $t$ remains the same before and after the deletion.
+给定一张有 $N$ 个顶点、$M$ 条边的简单连通无向图。**
+边 $i$ 连接顶点 $A_i$ 和顶点 $B_i$，长度为 $C_i$。
 
-## 说明/提示
+请在满足以下条件的前提下删除若干条边，求最多能删除多少条边。
+
+- 删除后图仍然连通。
+
+- 对于任意一对顶点 $(s, t)$，删除前后顶点 $s$ 与 $t$ 之间的距离保持不变。
+
+## 说明
+
+简单连通无向图，是指既简单又连通，并且所有边都是无向边的图。**
+如果图中没有自环和重边，就称其为简单图。**
+如果对于任意两个顶点 $s$ 和 $t$，都可以从 $s$ 出发沿边走到 $t$，则称该图是连通的。**
+顶点 $s$ 和顶点 $t$ 之间的距离，是连接 $s$ 与 $t$ 的最短路径长度。
+
+## 约束
 
 - $2 \leq N \leq 300$
+
 - $N-1 \leq M \leq \frac{N(N-1)}{2}$
+
 - $1 \leq A_i \lt B_i \leq N$
+
 - $1 \leq C_i \leq 10^9$
-- $(A_i, B_i) \neq (A_j, B_j)$ if $i \neq j$.
-- The given graph is connected.
-- All values in input are integers.
+
+- 若 $i \neq j$，则 $(A_i, B_i) \neq (A_j, B_j)$。
+
+- 给定的图是连通图。
+
+- 输入中的所有数值均为整数。
 
 ## 输入格式
 
-Input is given from Standard Input in the following format:
+输入从标准输入按以下格式给出：
+
+```
 $N$ $M$
 $A_1$ $B_1$ $C_1$
 $A_2$ $B_2$ $C_2$
 $\vdots$
 $A_M$ $B_M$ $C_M$
+```
 
 ## 输出格式
 
-Print the answer.
+输出答案。
 
 ## 输入输出样例 #1
 
 ### 输入 #1
+
 ```
 3 3
 1 2 2
@@ -42,6 +62,7 @@ Print the answer.
 ```
 
 ### 输出 #1
+
 ```
 1
 ```
@@ -49,6 +70,7 @@ Print the answer.
 ## 输入输出样例 #2
 
 ### 输入 #2
+
 ```
 5 4
 1 3 3
@@ -58,6 +80,7 @@ Print the answer.
 ```
 
 ### 输出 #2
+
 ```
 0
 ```
@@ -65,6 +88,7 @@ Print the answer.
 ## 输入输出样例 #3
 
 ### 输入 #3
+
 ```
 5 10
 1 2 71
@@ -80,6 +104,21 @@ Print the answer.
 ```
 
 ### 输出 #3
+
 ```
 5
 ```
+
+## 样例说明
+
+删除前，任意两个顶点之间的距离如下：
+
+- 顶点 $1$ 和顶点 $2$ 之间的距离为 $2$。
+
+- 顶点 $1$ 和顶点 $3$ 之间的距离为 $5$。
+
+- 顶点 $2$ 和顶点 $3$ 之间的距离为 $3$。
+
+删除边 $3$ 不会影响任意一对顶点之间的距离。满足条件时不可能删除两条或更多边，因此答案是 $1$。
+
+没有任何一条边可以删除。

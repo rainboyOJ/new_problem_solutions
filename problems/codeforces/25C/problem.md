@@ -1,21 +1,18 @@
 # 25C Roads in Berland
 
-- Time limit: 2 seconds
-- Memory limit: 256 megabytes
-
 ## 题目描述
 
-There are *n* cities numbered from 1 to *n* in Berland. Some of them are connected by two-way roads. Each road has its own length — an integer number from 1 to 1000. It is known that from each city it is possible to get to any other city by existing roads. Also for each pair of cities it is known the shortest distance between them. Berland Government plans to build *k* new roads. For each of the planned road it is known its length, and what cities it will connect. To control the correctness of the construction of new roads, after the opening of another road Berland government wants to check the sum of the shortest distances between all pairs of cities. Help them — for a given matrix of shortest distances on the old roads and plans of all new roads, find out how the sum of the shortest distances between all pairs of cities changes after construction of each road.
+Berland 有 *n* 座城市，编号从 1 到 *n*。其中一些城市之间由双向道路相连。每条道路都有自己的长度，是一个 1 到 1000 之间的整数。已知从任意一座城市出发，都可以通过现有道路到达其他任意城市。此外，对于每一对城市，它们之间的最短距离也都是已知的。Berland 政府计划修建 *k* 条新道路。对于每条计划中的道路，已知它的长度以及连接的两座城市。为了检查新道路建设是否正确，每修好一条道路，Berland 政府都想计算所有城市对之间最短距离的总和。请你根据原有道路的最短距离矩阵以及所有新道路的建设计划，求出每修建一条道路后，所有城市对之间最短距离总和的变化情况。
 
 ## 输入格式
 
-The first line contains integer *n* (2 ≤ *n* ≤ 300) — amount of cities in Berland. Then there follow *n* lines with *n* integer numbers each — the matrix of shortest distances. *j*-th integer in the *i*-th row — *d*<sub>*i*, *j*</sub>, the shortest distance between cities *i* and *j*. It is guaranteed that *d*<sub>*i*, *i*</sub> = 0, *d*<sub>*i*, *j*</sub> = *d*<sub>*j*, *i*</sub>, and a given matrix is a matrix of shortest distances for some set of two-way roads with integer lengths from 1 to 1000, such that from each city it is possible to get to any other city using these roads.
+第一行包含一个整数 *n* (2 ≤ *n* ≤ 300)，表示 Berland 的城市数量。接下来有 *n* 行，每行包含 *n* 个整数，表示最短距离矩阵。其中，第 *j* 行的第 *i* 个整数 *d*<sub>*i*, *j*</sub> 表示城市 *i* 和城市 *j* 之间的最短距离。保证 *d*<sub>*i*, *i*</sub> = 0, *d*<sub>*i*, *j*</sub> = *d*<sub>*j*, *i*</sub>，并且给出的矩阵确实是某组双向道路的最短距离矩阵：这些道路的长度均为 1 到 1000 之间的整数，且从任意城市都可以通过这些道路到达其他任意城市。
 
-Next line contains integer *k* (1 ≤ *k* ≤ 300) — amount of planned roads. Following *k* lines contain the description of the planned roads. Each road is described by three space-separated integers *a*<sub>*i*</sub>, *b*<sub>*i*</sub>, *c*<sub>*i*</sub> (1 ≤ *a*<sub>*i*</sub>, *b*<sub>*i*</sub> ≤ *n*, *a*<sub>*i*</sub> ≠ *b*<sub>*i*</sub>, 1 ≤ *c*<sub>*i*</sub> ≤ 1000) — *a*<sub>*i*</sub> and *b*<sub>*i*</sub> — pair of cities, which the road connects, *c*<sub>*i*</sub> — the length of the road. It can be several roads between a pair of cities, but no road connects the city with itself.
+下一行包含一个整数 *k* (1 ≤ *k* ≤ 300)，表示计划修建的道路数量。接下来的 *k* 行描述这些计划中的道路。每条道路由三个以空格分隔的整数表示：*a*<sub>*i*</sub>、*b*<sub>*i*</sub> 和 *c*<sub>*i*</sub> (1 ≤ *a*<sub>*i*</sub>, *b*<sub>*i*</sub> ≤ *n*, *a*<sub>*i*</sub> ≠ *b*<sub>*i*</sub>, 1 ≤ *c*<sub>*i*</sub> ≤ 1000)。其中，*a*<sub>*i*</sub> 和 *b*<sub>*i*</sub> 是该道路连接的两座城市，*c*<sub>*i*</sub> 是道路长度。同一对城市之间可以有多条道路，但不会有道路连接城市与其自身。
 
 ## 输出格式
 
-Output *k* space-separated integers *q*<sub>*i*</sub> (1 ≤ *i* ≤ *k*). *q*<sub>*i*</sub> should be equal to the sum of shortest distances between all pairs of cities after the construction of roads with indexes from 1 to *i*. Roads are numbered from 1 in the input order. Each pair of cities should be taken into account in the sum exactly once, i. e. we count unordered pairs.
+输出 *k* 个以空格分隔的整数 *q*<sub>*i*</sub> (1 ≤ *i* ≤ *k*)。*q*<sub>*i*</sub> 应等于修建输入中编号从 1 到 *i* 的所有道路后，所有城市对之间最短距离的总和。道路按照输入顺序从 1 开始编号。每一对城市在总和中只能计算一次，也就是说，我们统计的是无序城市对。
 
 ## 输入输出样例 #1
 
@@ -33,4 +30,24 @@ Output *k* space-separated integers *q*<sub>*i*</sub> (1 ≤ *i* ≤ *k*). *q*<s
 
 ```
 3
+```
+
+## 输入输出样例 #2
+
+### 输入 #2
+
+```
+3
+0 4 5
+4 0 9
+5 9 0
+2
+2 3 8
+1 2 1
+```
+
+### 输出 #2
+
+```
+17 12
 ```

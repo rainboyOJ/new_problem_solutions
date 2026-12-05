@@ -9,6 +9,7 @@ updated: 2026-08-09 06:46
 toc: true
 tags: ["二分答案", "模拟", "数学", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common: []
 recommend: []
@@ -45,6 +46,10 @@ balance = balance * (1 + rate) - payment
 @include-code(./main.py, python)
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在实数区间 `[0, 3.0]` 上用 `ans = mid` 随手记账求最大合法月利率。
+
+@include-code(./main-bs2.cpp, cpp)
 
 ### 复杂度
 

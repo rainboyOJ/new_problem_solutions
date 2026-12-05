@@ -1,39 +1,54 @@
-# D - Shortest Path Queries 2
+# Shortest Path Queries 2
 
 ## 题目描述
 
-There are $N$ cities and $M$ roads in the Kingdom of Takahashi.
-The cities are numbered $1$ through $N$, and the roads are numbered $1$ through $M$. Road $i$ is a **one-way** road that leads from City $A_i$ to City $B_i$, and it takes $C_i$ minutes to go through it.
-Let us define $f(s, t, k)$ as the answer to the following query.
-- Compute the minimum time needed to get from City $s$ to City $t$. Here, other than the Cities $s$ and $t$, it is only allowed to pass through Cities $1$ through $k$. If City $t$ is unreachable or $s = t$, the answer should be $0$.
-Compute $f(s,t,k)$ for all triples $s,t,k$ and print the sum of them. More formally, print $\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$.
+在高桥王国里，有$N$座城市和$M$条道路。
 
-## 说明/提示
+城市编号从$1$到$N$，道路编号从$1$到$M$。第$i$号道路是条**单行道**，从城市$A_i$直通城市$B_i$，开车通过需要$C_i$分钟。
+
+现在定义$f(s, t, k)$为以下查询的答案：
+
+- 计算从城市$s$到城市$t$的最短耗时。注意除了起点$s$和终点$t$外，只能途径编号在$1$到$k$之间的城市。如果无法到达或$s = t$，答案记为$0$。
+
+请计算所有三元组$s,t,k$对应的$f(s,t,k)$之和。换句话说，输出$\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$。
+
+## 数据范围
 
 - $1 \leq N \leq 400$
+
 - $0 \leq M \leq N(N-1)$
+
 - $1 \leq A_i \leq N$ $(1 \leq i \leq M)$
+
 - $1 \leq B_i \leq N$ $(1 \leq i \leq M)$
+
 - $A_i \neq B_i$ $(1 \leq i \leq M)$
+
 - $1 \leq C_i \leq 10^6$ $(1 \leq i \leq M)$
-- $A_i \neq A_j$ or $B_i \neq B_j$, if $i \neq j$.
-- All values in input are integers.
+
+- 当$i \neq j$时，$A_i \neq A_j$或$B_i \neq B_j$
+
+- 所有输入均为整数
 
 ## 输入格式
 
-Input is given from Standard Input in the following format:
+标准输入按以下格式给出：
+
+```
 $N$ $M$
 $A_1$ $B_1$ $C_1$
 $\vdots$
 $A_M$ $B_M$ $C_M$
+```
 
 ## 输出格式
 
-Print $\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$.
+输出$\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$。
 
 ## 输入输出样例 #1
 
 ### 输入 #1
+
 ```
 3 2
 1 2 3
@@ -41,6 +56,7 @@ Print $\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$.
 ```
 
 ### 输出 #1
+
 ```
 25
 ```
@@ -48,11 +64,13 @@ Print $\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$.
 ## 输入输出样例 #2
 
 ### 输入 #2
+
 ```
 3 0
 ```
 
 ### 输出 #2
+
 ```
 0
 ```
@@ -60,6 +78,7 @@ Print $\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$.
 ## 输入输出样例 #3
 
 ### 输入 #3
+
 ```
 5 20
 1 2 6
@@ -85,6 +104,19 @@ Print $\displaystyle \sum_{s = 1}^N \sum_{t = 1}^N \sum_{k = 1}^N f(s, t, k)$.
 ```
 
 ### 输出 #3
+
 ```
 517
 ```
+
+## 样例说明
+
+满足$f(s,t,k) \neq 0$的三元组$s,t,k$如下：
+
+- 当$k = 1$时：$f(1,2,1) = 3, f(2,3,1) = 2$
+
+- 当$k = 2$时：$f(1,2,2) = 3, f(2,3,2) = 2, f(1,3,2) = 5$
+
+- 当$k = 3$时：$f(1,2,3) = 3, f(2,3,3) = 2, f(1,3,3) = 5$
+
+对所有$s,t,k$都有$f(s,t,k) = 0$。

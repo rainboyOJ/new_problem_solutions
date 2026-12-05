@@ -78,6 +78,10 @@ source: https://www.luogu.com.cn/problem/P2678
 
 @include-code(./main.cpp, cpp)
 
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[0, L]` 上用 `while (l <= r)` 随手记账求最大可行距离，无需 `L + 1` 虚拟失败位置。
+
+@include-code(./main-bs2.cpp, cpp)
+
 Python 教学版本：
 
 ### Python 代码

@@ -9,6 +9,7 @@ updated: 2026-10-07 10:45
 toc: true
 tags: ["二分答案", "贪心", "浮点数", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common: []
 recommend: []
@@ -176,6 +177,12 @@ needed = sum(lack for lack in lacks if lack > 0.0)
 #### C++17 正解
 
 @include-code(./main.cpp, cpp)
+
+#### C++17 闭区间记账法
+
+对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/) 的实数域二分写法，在可行时立即用 `ans = mid` 记账并向右试探更长供电时间：
+
+@include-code(./main-bs2.cpp, cpp)
 
 #### Python 正解
 

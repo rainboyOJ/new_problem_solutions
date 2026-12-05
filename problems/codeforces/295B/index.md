@@ -3,7 +3,7 @@ oj: "codeforces"
 problem_id: "295B"
 title: "Greg and Graph"
 description: ""
-difficulty: "未知"
+difficulty: "1700"
 date: 2026-11-08 16:17
 updated: 2026-11-08 16:17
 toc: true
@@ -16,7 +16,7 @@ rbookLinks: []
 pre: []
 common: []
 recommend: []
-source: https://vjudge.net/problem/CodeForces-295B
+source: "https://vjudge.net/problem/CodeForces-295B#author=translator:1281311:zh"
 ---
 
 [[TOC]]

@@ -9,6 +9,7 @@ updated: 2026-10-07 00:23
 toc: true
 tags: ["二分", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre: []
 common: []
 recommend: []
@@ -39,6 +40,10 @@ source: https://www.luogu.com.cn/problem/P2249
 @include-code(./main.py, python)
 
 @include-code(./main.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[1, n]` 上用 `while (l <= r)` 寻找第一个 `>= x` 的位置，无需 `n + 1` 哨兵。
+
+@include-code(./main-bs2.cpp, cpp)
 
 ### STL 写法
 

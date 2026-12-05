@@ -9,6 +9,7 @@ updated: 2026-10-07 12:15
 toc: true
 tags: ["计数", "哈希", "python"]
 categories: []
+showAtRbook: ["rbook1:binary_search_ans"]
 pre:
   - oj: "roj"
     problem_id: "1186"
@@ -53,6 +54,10 @@ $$
 另一种写法：排序后用二分查找统计每个 `B` 对应的 `B+C` 出现次数。
 
 @include-code(./main-bs.cpp, cpp)
+
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：用模型 A 找 `B` 的下界、模型 B 找 `B` 的上界，再按 `上界 - 下界 + 1` 统计出现次数，无需 `n + 1` 哨兵。
+
+@include-code(./main-bs2.cpp, cpp)
 
 ### STL 写法
 

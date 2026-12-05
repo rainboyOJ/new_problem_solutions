@@ -1,31 +1,28 @@
 # 295B Greg and Graph
 
-- Time limit: 3 seconds
-- Memory limit: 256 megabytes
-
 ## 题目描述
 
-Greg has a weighed directed graph, consisting of *n* vertices. In this graph any pair of distinct vertices has an edge between them in both directions. Greg loves playing with the graph and now he has invented a new game:
+格雷格有一个带权有向图，包含*n*个顶点。图中任意两个不同顶点之间都有双向边相连。格雷格喜欢玩这个图，现在他发明了一个新游戏：
 
-- The game consists of *n* steps.
-- On the *i*-th step Greg removes vertex number *x*<sub>*i*</sub> from the graph. As Greg removes a vertex, he also removes all the edges that go in and out of this vertex.
-- Before executing each step, Greg wants to know the sum of lengths of the shortest paths between all pairs of the remaining vertices. The shortest path can go through any remaining vertex. In other words, if we assume that *d*(*i*, *v*, *u*) is the shortest path between vertices *v* and *u* in the graph that formed before deleting vertex *x*<sub>*i*</sub>, then Greg wants to know the value of the following sum: ![](https://espresso.codeforces.com/90b01d654bf6bf2750396d13f2082c090a85368a.png).
+- 游戏包含*n*个步骤
+- 在第*i*步时，格雷格会删除编号为*x*<sub>*i*</sub>的顶点。删除顶点的同时，所有与该顶点相连的入边和出边也会被移除
+- 在执行每个步骤前，格雷格想知道当前剩余顶点间所有最短路径的长度之和。最短路径可以经过任何剩余顶点。换句话说，如果我们假设*d*(*i*, *v*, *u*)是在删除顶点*x*<sub>*i*</sub>前图中顶点*v*和*u*之间的最短路径，那么格雷格需要计算以下求和公式的值：*
 
-Help Greg, print the value of the required sum before each step.
+请帮助格雷格，在每一步操作前输出所需的路径和。
 
 ## 输入格式
 
-The first line contains integer *n* (1 ≤ *n* ≤ 500) — the number of vertices in the graph.
+第一行包含整数*n*(1 ≤ *n* ≤ 500)——表示图中的顶点数量。
 
-Next *n* lines contain *n* integers each — the graph adjacency matrix: the *j*-th number in the *i*-th line *a*<sub>*ij*</sub> (1 ≤ *a*<sub>*ij*</sub> ≤ 10<sup>5</sup>, *a*<sub>*ii*</sub> = 0) represents the weight of the edge that goes from vertex *i* to vertex *j*.
+接下来*n*行每行包含*n*个整数——图的邻接矩阵：第*j*行第*i*列的数字*a*<sub>*ij*</sub>(1 ≤ *a*<sub>*ij*</sub> ≤ 10<sup>5</sup>, *a*<sub>*ii*</sub> = 0)表示从顶点*i*到顶点*j*的边权重。
 
-The next line contains *n* distinct integers: *x*<sub>1</sub>, *x*<sub>2</sub>, ..., *x*<sub>*n*</sub> (1 ≤ *x*<sub>*i*</sub> ≤ *n*) — the vertices that Greg deletes.
+最后一行包含*n*个不同整数：*x*<sub>1</sub>, *x*<sub>2</sub>, ..., *x*<sub>*n*</sub>(1 ≤ *x*<sub>*i*</sub> ≤ *n*)——表示格雷格要删除的顶点序列。
 
 ## 输出格式
 
-Print *n* integers — the *i*-th number equals the required sum before the *i*-th step.
+输出*n*个整数——第*i*个数表示第*i*步操作前所需的路径和。
 
-Please, do not use the `%lld` specifier to read or write 64-bit integers in C++. It is preferred to use the `cin`, `cout` streams of the `%I64d` specifier.
+请注意，在C++中不要使用%lld格式符读写64位整数。建议使用cin、cout流或%I64d格式符。
 
 ## 输入输出样例 #1
 
@@ -41,4 +38,40 @@ Please, do not use the `%lld` specifier to read or write 64-bit integers in C++.
 
 ```
 0
+```
+
+## 输入输出样例 #2
+
+### 输入 #2
+
+```
+2
+0 5
+4 0
+1 2
+```
+
+### 输出 #2
+
+```
+9 0
+```
+
+## 输入输出样例 #3
+
+### 输入 #3
+
+```
+4
+0 3 1 1
+6 0 400 1
+2 4 0 1
+1 1 1 0
+4 1 2 3
+```
+
+### 输出 #3
+
+```
+17 23 404 0
 ```

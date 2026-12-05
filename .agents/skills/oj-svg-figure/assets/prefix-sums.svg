@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
 <title id="title">三段等和与前缀和覆盖范围</title>
 <desc id="desc">每段和为 x，第一刀 p 处的前缀和为 x，第二刀 q 处为 2x，总和为 3x。三段长度不必相等。</desc>
-<rect width="760" height="330" fill="white"/>
+<rect x="0" y="0" width="760" height="330" fill="#F2F2F2" stroke="none"/>
 <g fill="none" stroke="#222222" stroke-width="1.4">
 <rect x="60" y="54" width="640" height="64"/>
 <path d="M240 54V118 M510 54V118"/>
