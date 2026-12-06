@@ -82,7 +82,7 @@ C++ 实现，使用 rbook《二分查找》模板的 `first_true` 加双哨兵�
 
 @include-code(./main.cpp, cpp)
 
-C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[1, m]` 上分别用模型 A 找第一个 `>= score`、模型 B 找最后一个 `<= score`，无需 `a[0]` 与 `a[m + 1]` 虚拟哨兵。
+C++ 闭区间记账法（对应 [二分记账法与二分答案](https://rbook.roj.ac.cn/recursion/binary_search_ans/)）：在真实闭区间 `[1, m]` 上只用一次模型 A 找第一个 `>= score` 的位置 `pos`，再结合 `pos - 1` 处理边界即可，无需虚拟哨兵。
 
 @include-code(./main-bs2.cpp, cpp)
 

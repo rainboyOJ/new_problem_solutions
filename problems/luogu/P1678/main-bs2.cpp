@@ -3,10 +3,10 @@
  * rbook: -> https://rbook.roj.ac.cn  https://rbook2.roj.ac.cn
  * rainboy的学习导航网站: https://idx.roj.ac.cn
  * create_at: 2026-12-05 09:57
- * update_at: 2026-12-05 09:57
+ * update_at: 2026-12-05 10:43
  */
 /* P1678 烦恼的高考志愿 */
-/* 闭区间 while (l <= r) + 随手记账法，无需虚拟哨兵，分别找 >= score 的最小值和 <= score 的最大值。 */
+/* 闭区间 while (l <= r) + 随手记账法，只找第一个 >= score 的位置，再比较前一个位置。 */
 
 #include <algorithm>
 #include <iostream>
@@ -32,21 +32,6 @@ int bs_find_first_ge(int l, int r, int score) {
     return ans;
 }
 
-// 模型 B：在闭区间 [l, r] 上找最后一个 <= score 的位置，未找到返回 -1
-int bs_find_last_le(int l, int r, int score) {
-    int ans = -1;
-    while (l <= r) {
-        int mid = (l + r) / 2;
-        if (a[mid] <= score) {
-            ans = mid;     // 满足 <= score，立即记账
-            l = mid + 1;   // 继续向右找更接近 score 的分数线
-        } else {
-            r = mid - 1;
-        }
-    }
-    return ans;
-}
-
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -63,20 +48,18 @@ int main() {
         int score;
         cin >> score;
 
-        int pos_ge = bs_find_first_ge(1, m, score);
-        int pos_le = bs_find_last_le(1, m, score);
+        int pos = bs_find_first_ge(1, m, score);
 
-        long long best_diff = -1;
-        if (pos_ge != -1) {
-            best_diff = (long long)a[pos_ge] - score;
+        // 只用 pos 和 pos - 1 即可覆盖所有情况，无需第二次二分和虚拟哨兵
+        if (pos == -1) {
+            total_diff += (long long)score - a[m];
+        } else if (pos == 1) {
+            total_diff += (long long)a[1] - score;
+        } else {
+            long long diff_right = (long long)a[pos] - score;
+            long long diff_left = (long long)score - a[pos - 1];
+            total_diff += min(diff_right, diff_left);
         }
-        if (pos_le != -1) {
-            long long diff = (long long)score - a[pos_le];
-            if (best_diff == -1 || diff < best_diff) {
-                best_diff = diff;
-            }
-        }
-        total_diff += best_diff;
     }
 
     cout << total_diff << '\n';
