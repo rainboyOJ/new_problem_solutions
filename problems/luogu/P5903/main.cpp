@@ -1,101 +1,99 @@
+/**
+ * Author by Rainboy blog: https://rainboylv.com github: https://github.com/rainboylvx
+ * rbook: -> https://rbook.roj.ac.cn  https://rbook2.roj.ac.cn
+ * rainboy的学习导航网站: https://idx.roj.ac.cn
+ * create_at: 2026-12-16 19:40
+ * update_at: 2026-12-16 19:40
+ */
 #include <bits/stdc++.h>
 using namespace std;
 
-typedef unsigned int ui;
+using ll = long long;
+using ull = unsigned long long;
+using ui = unsigned int;
 
-const int MAXN = 500005;
-const int LOG = 20;
+const int maxn = 5e5 + 5; // 题目 n <= 5e5，相比 2e6 可大幅减少倍增表内存占用
+const int MAXLOG = 19;    // 满足 2^MAXLOG >= n（2^19 = 524288 >= 5e5）
 
 int n, q;
-ui seed_value;
-int parent_node[MAXN];
-int head[MAXN], to[MAXN], nxt[MAXN], edge_cnt;
-int depth_node[MAXN];
-int up[MAXN][LOG + 1];
-int root_node;
+ui s;
+int root;
+int lstans = 0;
 
-ui get(ui x) {
+vector<int> e[maxn];      // 无向树邻接表
+int dep[maxn];            // dep[u]：点 u 的深度，根深度为 1，哨兵 dep[0] = 0
+int up[maxn][MAXLOG + 1]; // up[u][j]：点 u 的 2^j 级祖先，哨兵 up[0][*] = 0
+int lg;                   // 实际用到的最大指数 floor(log2(n))
+
+inline ui get(ui x) {
     x ^= x << 13;
     x ^= x >> 17;
     x ^= x << 5;
-    seed_value = x;
-    return seed_value;
+    return s = x;
 }
 
-void add_child(int parent, int child) {
-    edge_cnt++;
-    to[edge_cnt] = child;
-    nxt[edge_cnt] = head[parent];
-    head[parent] = edge_cnt;
-}
-
-void read_input() {
-    cin >> n >> q >> seed_value;
-    for (int i = 1; i <= n; i++) {
-        cin >> parent_node[i];
-        if (parent_node[i] == 0) {
-            root_node = i;
-        } else {
-            add_child(parent_node[i], i);
+void read_data() {
+    cin >> n >> q >> s;
+    for (int i = 1; i <= n; ++i) {
+        int u;
+        cin >> u;
+        if (u == 0) {
+            root = i;
+            continue;
         }
+        e[i].push_back(u);
+        e[u].push_back(i);
     }
 }
 
-void build_ancestor() {
-    queue<int> que;
-    depth_node[root_node] = 1;
-    up[root_node][0] = 0;
-    que.push(root_node);
+// 一次 DFS 同步算出深度 dep 与整张倍增表 up：进入 u 时所有祖先的 up 行已经填完。
+void dfs_get_dep(int u, int fa, int d) {
+    dep[u] = d;
+    up[u][0] = fa;
+    for (int j = 1; j <= lg; ++j) {
+        up[u][j] = up[up[u][j - 1]][j - 1];
+    }
 
-    while (!que.empty()) {
-        int u = que.front();
-        que.pop();
-
-        for (int j = 1; j <= LOG; j++) {
-            up[u][j] = up[up[u][j - 1]][j - 1];
+    for (int v : e[u]) {
+        if (v == fa) {
+            continue;
         }
-
-        for (int i = head[u]; i != 0; i = nxt[i]) {
-            int v = to[i];
-            depth_node[v] = depth_node[u] + 1;
-            up[v][0] = u;
-            que.push(v);
-        }
+        dfs_get_dep(v, u, d + 1);
     }
 }
 
-int kth_ancestor(int x, int k) {
-    for (int j = 0; j <= LOG; j++) {
-        if ((k & (1 << j)) != 0) {
+// 求点 x 的 k 级祖先：按 k 的二进制位逐位上跳，越界时停在哨兵 0。
+int get_k_fa(int x, int k) {
+    for (int j = 0; j <= lg && x; ++j) {
+        if ((k >> j) & 1) {
             x = up[x][j];
         }
     }
     return x;
 }
 
-void solve() {
-    build_ancestor();
-
-    int last_answer = 0;
-    unsigned long long final_answer = 0;
-
-    for (int i = 1; i <= q; i++) {
-        int x = (int)(((get(seed_value) ^ (ui)last_answer) % (ui)n) + 1);
-        int k = (int)((get(seed_value) ^ (ui)last_answer) % (ui)depth_node[x]);
-        int current_answer = kth_ancestor(x, k);
-        last_answer = current_answer;
-        final_answer ^= 1ULL * (unsigned int)i * (unsigned int)current_answer;
-    }
-
-    cout << final_answer << '\n';
-}
-
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    read_input();
-    solve();
+    read_data();
+
+    lg = 0;
+    while (lg < MAXLOG && (1 << (lg + 1)) <= n) {
+        ++lg;
+    }
+    dfs_get_dep(root, 0, 1);
+
+    // i * lstans 最大可达 5e6 * 5e5 = 2.5e12，必须用 64 位整数保存并先提升再相乘。
+    ull ans = 0;
+    for (int i = 1; i <= q; ++i) {
+        int x = static_cast<int>(((get(s) ^ static_cast<ui>(lstans)) % static_cast<ui>(n)) + 1);
+        int k = static_cast<int>((get(s) ^ static_cast<ui>(lstans)) % static_cast<ui>(dep[x]));
+
+        lstans = get_k_fa(x, k);
+        ans ^= static_cast<ull>(i) * static_cast<ull>(lstans);
+    }
+    cout << ans << '\n';
 
     return 0;
 }
