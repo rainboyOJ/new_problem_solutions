@@ -5,7 +5,7 @@ title: "【模板】树上 K 级祖先"
 description: "树上倍增祖先表 + 单次DFS递推2^j级祖先 + 步数二进制拆分上跳"
 difficulty: "提高+/省选-"
 date: 2026-06-22 22:33
-updated: 2026-12-16 19:41
+updated: 2026-12-16 19:46
 toc: true
 tags: ["树", "倍增", "LCA"]
 favorite: false
@@ -108,7 +108,7 @@ flowchart BT
 - 数组上界需匹配本题范围：本题 $n \leqslant 5 \times 10^5$，`maxn` 开到 `5e5 + 5`、`MAXLOG` 取 `19`（$2^{19} = 524288 \geqslant 5 \times 10^5$）即可；若沿用 `2e6` 等过大上界，二维倍增表 `up[maxn][20]` 会多占超过 120 MiB 内存。
 - 裁去无关函数：本题只查询 $k$ 级祖先，将倍增表递推并入 `dfs_get_dep` 并实现 `get_k_fa` 即可，不用搬入 `lca` 与 `dist`。
 - 在线询问的求值顺序：`get(s)` 会原地改写全局种子 `s`，而且同一轮的 $x_i$ 与 $k_i$ 都依赖上一轮的 `lstans`。必须分两条语句先算 `x` 再算 `k`，查出当前答案后再覆盖 `lstans`。
-- 64 位防溢出：$i \leqslant 5 \times 10^6$ 且 $ans_i \leqslant 5 \times 10^5$，乘积 $i \times ans_i$ 最高可达 $2.5 \times 10^{12}$，超出 32 位整型范围。总答案 `ans` 不能用 32 位的 `ui`，必须用 `ull`，并在乘法前先把 `i` 与 `lstans` 转为 `ull`。
+- 64 位防溢出：$i \leqslant 5 \times 10^6$ 且 $ans_i \leqslant 5 \times 10^5$，乘积 $i \times ans_i$ 最高可达 $2.5 \times 10^{12}$，超出 32 位整型范围。总答案 `ans` 不能用 32 位的 `ui`，必须用 `ull`，并在计算时写成 `1ULL * i * lstans` 先把乘法提升到 64 位。
 
 ### 代码
 

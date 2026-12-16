@@ -3,7 +3,7 @@
  * rbook: -> https://rbook.roj.ac.cn  https://rbook2.roj.ac.cn
  * rainboy的学习导航网站: https://idx.roj.ac.cn
  * create_at: 2026-12-16 19:40
- * update_at: 2026-12-16 19:40
+ * update_at: 2026-12-16 19:46
  */
 #include <bits/stdc++.h>
 using namespace std;
@@ -84,14 +84,14 @@ int main() {
     }
     dfs_get_dep(root, 0, 1);
 
-    // i * lstans 最大可达 5e6 * 5e5 = 2.5e12，必须用 64 位整数保存并先提升再相乘。
+    // i * lstans 最大可达 5e6 * 5e5 = 2.5e12，用 1ULL 先把乘法提升到 64 位无符号整数。
     ull ans = 0;
     for (int i = 1; i <= q; ++i) {
-        int x = static_cast<int>(((get(s) ^ static_cast<ui>(lstans)) % static_cast<ui>(n)) + 1);
-        int k = static_cast<int>((get(s) ^ static_cast<ui>(lstans)) % static_cast<ui>(dep[x]));
+        int x = (get(s) ^ lstans) % n + 1;
+        int k = (get(s) ^ lstans) % dep[x];
 
         lstans = get_k_fa(x, k);
-        ans ^= static_cast<ull>(i) * static_cast<ull>(lstans);
+        ans ^= 1ULL * i * lstans;
     }
     cout << ans << '\n';
 
