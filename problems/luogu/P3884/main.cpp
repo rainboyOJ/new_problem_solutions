@@ -3,7 +3,7 @@
  * rbook: -> https://rbook.roj.ac.cn  https://rbook2.roj.ac.cn
  * rainboy的学习导航网站: https://idx.roj.ac.cn
  * create_at: 2026-12-16 20:24
- * update_at: 2026-12-16 20:24
+ * update_at: 2026-12-16 20:27
  */
 #include <bits/stdc++.h>
 using namespace std;
@@ -72,7 +72,7 @@ int lca(int u, int v) {
     return up[u][0];
 }
 
-// 树上两点间的无向边数：dis(u, v) = dep[u] + dep[v] - 2 * dep[lca(u, v)]。
+// 树上两点间的无向边数：dist(u, v) = dep[u] + dep[v] - 2 * dep[lca(u, v)]。
 int dist(int u, int v) {
     int w = lca(u, v);
     return dep[u] + dep[v] - 2 * dep[w];

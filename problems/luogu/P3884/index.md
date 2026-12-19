@@ -5,7 +5,7 @@ title: "[JLOI2009] 二叉树问题"
 description: "有根树深度层宽桶统计 + 倍增LCA锚定折返点 + 树上距离叠加向根边数"
 difficulty: "普及"
 date: 2026-07-16 18:17
-updated: 2026-12-16 20:26
+updated: 2026-12-16 20:29
 toc: true
 tags: ["二叉树", "倍增", "LCA", "BFS"]
 favorite: false
@@ -33,19 +33,21 @@ source: https://www.luogu.com.cn/problem/P3884
 
 ## 解法总览
 
-本题有两种独立做法。推荐以 C++ 实现的**解法一（倍增 LCA 与树上距离公式，[main.cpp](./main.cpp)）**作为正式主解，套用通用倍增 LCA 模板直接支撑树上距离拆分且可扩展到更大规模；**解法二（BFS 层序与祖先集合，[main.py](./main.py)）**利用本题 $n \leqslant 100$ 的小数据约束，写法简短直观。
+下表从核心观察、复杂度与适用场景对比本题的两种独立做法：
 
 | 解法 | 核心观察 | 复杂度 | 适用场景 | 对应代码 |
 | --- | --- | --- | --- | --- |
 | 解法一：倍增 LCA 与树上距离公式 | 一次 DFS 填出深度与倍增表，用 `lca` 与 `dist` 把路径拆成总边数与向根边数之和 | 时间 $O(n \log n)$，空间 $O(n \log n)$ | 正式主解，通用模板可直接迁移到多次询问或更大 $n$ | `main.cpp` |
 | 解法二：BFS 层序与祖先集合 | BFS 求各点深度并用哈希集合记录 $x$ 的全部祖先，让 $y$ 逐层上跳命中 LCA | 时间 $O(n)$，空间 $O(n)$ | 仅适用于单次询问且 $n$ 较小的场景 | `main.py` |
 
+推荐以 C++ 实现的**解法一（倍增 LCA 与树上距离公式，[main.cpp](./main.cpp)）**作为正式主解，套用通用倍增 LCA 模板直接支撑树上距离拆分且可扩展到更大规模；**解法二（BFS 层序与祖先集合，[main.py](./main.py)）**利用本题 $n \leqslant 100$ 的小数据约束，写法简短直观。
+
 ## 解法一：倍增 LCA 与树上距离公式
 
 ### 思路
 
 !!! info 一次 DFS 算出深度与倍增表，再用 `dist(x, y) + dist(x, lca(x, y))` 算出加权距离。
-从根 $1$ 出发做一次 DFS 同步算出每个点的深度 `dep[u]` 和 $2^j$ 级倍增祖先 `up[u][j]`，并用桶 `cnt[d]` 统计每层点数直接得到最大深度与最大宽度。对于两点间的带权距离，设折返点 $w = \operatorname{lca}(x, y)$，路径恰好先从 $x$ 向上走到 $w$、再从 $w$ 向下走到 $y$；因此树上无向距离公式 $\operatorname{dis}(u, v) = \text{dep}[u] + \text{dep}[v] - 2\cdot\text{dep}[\operatorname{lca}(u, v)]$ 给出的 $\operatorname{dist}(x, y)$ 是总边数，再叠加一次上行边数 $\operatorname{dist}(x, w)$，即得向根边两倍、向叶边一倍的总代价。
+从根 $1$ 出发做一次 DFS 同步算出每个点的深度 `dep[u]` 和 $2^j$ 级倍增祖先 `up[u][j]`，并用桶 `cnt[d]` 统计每层点数直接得到最大深度与最大宽度。对于两点间的带权距离，设折返点 $w = \operatorname{lca}(x, y)$，路径恰好先从 $x$ 向上走到 $w$、再从 $w$ 向下走到 $y$；因此树上无向距离公式 $\operatorname{dist}(u, v) = \text{dep}[u] + \text{dep}[v] - 2\cdot\text{dep}[\operatorname{lca}(u, v)]$ 给出的 $\operatorname{dist}(x, y)$ 是总边数，再叠加一次上行边数 $\operatorname{dist}(x, w)$，即得向根边两倍、向叶边一倍的总代价。
 !!!
 
 整个算法按四个步骤配合完成：
@@ -58,18 +60,18 @@ source: https://www.luogu.com.cn/problem/P3884
 **为什么 $\operatorname{dist}(x, y) + \operatorname{dist}(x, w)$ 恰好是题目定义的距离。** 在任意有根树上，记无向树距离函数为
 
 $$
-\operatorname{dis}(u, v) = \text{dep}[u] + \text{dep}[v] - 2 \cdot \text{dep}[\operatorname{lca}(u, v)]
+\operatorname{dist}(u, v) = \text{dep}[u] + \text{dep}[v] - 2 \cdot \text{dep}[\operatorname{lca}(u, v)]
 $$
 
-这里 $\operatorname{dis}(u, v)$ 表示从 $u$ 到 $v$ 的唯一简单路径所包含的边数。从 $x$ 到 $y$ 的路径必然在 $w = \operatorname{lca}(x, y)$ 处折返：前一段 $x \to w$ 的每条边都在向根移动，共 $\text{dep}[x] - \text{dep}[w]$ 条；后一段 $w \to y$ 的每条边都在向叶移动，共 $\text{dep}[y] - \text{dep}[w]$ 条。因为 $w$ 本身就是 $x$ 的祖先（$\operatorname{lca}(x, w) = w$），代入上式可得 $\operatorname{dis}(x, w) = \text{dep}[x] - \text{dep}[w]$，于是
+这里 $\operatorname{dist}(u, v)$ 表示从 $u$ 到 $v$ 的唯一简单路径所包含的边数。从 $x$ 到 $y$ 的路径必然在 $w = \operatorname{lca}(x, y)$ 处折返：前一段 $x \to w$ 的每条边都在向根移动，共 $\text{dep}[x] - \text{dep}[w]$ 条；后一段 $w \to y$ 的每条边都在向叶移动，共 $\text{dep}[y] - \text{dep}[w]$ 条。因为 $w$ 本身就是 $x$ 的祖先（$\operatorname{lca}(x, w) = w$），代入上式可得 $\operatorname{dist}(x, w) = \text{dep}[x] - \text{dep}[w]$，于是
 
 $$
-2 \cdot (\text{向根边数}) + (\text{向叶边数}) = \bigl[(\text{向根边数}) + (\text{向叶边数})\bigr] + (\text{向根边数}) = \operatorname{dis}(x, y) + \operatorname{dis}(x, w)
+2 \cdot (\text{向根边数}) + (\text{向叶边数}) = \bigl[(\text{向根边数}) + (\text{向叶边数})\bigr] + (\text{向根边数}) = \operatorname{dist}(x, y) + \operatorname{dist}(x, w)
 $$
 
-也就是说，用总边数 $\operatorname{dis}(x, y)$ 额外补加一遍上行段 $\operatorname{dis}(x, w)$，就把上行边的系数从 $1$ 抬到了 $2$，同时保留了下行边的系数 $1$。
+也就是说，用总边数 $\operatorname{dist}(x, y)$ 额外补加一遍上行段 $\operatorname{dist}(x, w)$，就把上行边的系数从 $1$ 抬到了 $2$，同时保留了下行边的系数 $1$。
 
-以样例 1 为例（$n = 10$，查询 $x = 8, y = 6$），下图展示了这棵二叉树中折返点 `w = lca(8, 6) = 1` 把路径拆成上行段与下行段的过程：
+以样例 1 为例（$n = 10$，查询 $x = 8, y = 6$），下图展示了这棵二叉树中折返点 $w = \operatorname{lca}(8, 6) = 1$ 把路径拆成上行段与下行段的过程：
 
 ```mermaid
 flowchart TB
@@ -86,9 +88,9 @@ flowchart TB
   n1 -. "下行 2 条边（权重 x1）" .-> n6
 ```
 
-图中最深层节点深度为 $4$（节点 $8, 9, 10$），第 $3$ 层拥有节点 $4, 5, 6, 7$ 共 $4$ 个点因此宽度为 $4$；查询 $(8, 6)$ 时 $\operatorname{dist}(8, 6) = 4 + 3 - 2 \times 1 = 5$、$\operatorname{dist}(8, 1) = 4 + 1 - 2 \times 1 = 3$，总距离为 $5 + 3 = 8$。
+图中最深层节点深度为 $4$（节点 $8, 9, 10$），第 $3$ 层拥有节点 $4, 5, 6, 7$ 共 $4$ 个点，因此宽度为 $4$；查询 $(8, 6)$ 时 $\operatorname{dist}(8, 6) = 4 + 3 - 2 \times 1 = 5$、$\operatorname{dist}(8, 1) = 4 + 1 - 2 \times 1 = 3$，总距离为 $5 + 3 = 8$。
 
-**模板适配与边界处理。** 本题 $n \leqslant 100$，倍增模板只需开到 `maxn = 105` 与 `MAXLOG = 7`（$2^7 = 128 \geqslant 100$），并裁去不用的 `kth_ancestor`。当 $x$ 与 $y$ 存在祖先关系（如 $x = 1, y = 6$）时，$w = 1 = x$，此时 $\operatorname{dist}(x, w) = 0$，只算下行段，公式依然精确成立；当 $n = 1$ 且 $x = y = 1$ 时，`max_depth = 1`、`max_width = 1`、`ans_dist = 0`，同样正确。
+**模板适配与边界处理。** 本题 $n \leqslant 100$，倍增模板只需开到 `maxn = 105` 与 `MAXLOG = 7`（$2^7 = 128 \geqslant 100$），并裁去不用的 `kth_ancestor`。当 $x$ 是 $y$ 的祖先（如 $x = 1, y = 6$）时，$w = x$，此时 $\operatorname{dist}(x, w) = 0$，只算下行段；当 $y$ 是 $x$ 的祖先时，$w = y$，公式退化为 $2\operatorname{dist}(x, y)$，只算上行段；当 $n = 1$ 且 $x = y = 1$ 时，`max_depth = 1`、`max_width = 1`、`ans_dist = 0`，同样正确。
 
 ### 代码
 
@@ -113,6 +115,8 @@ flowchart TB
 2. 从根 `1` 运行 BFS 算出每个节点的 `depth`，并用 `Counter(depth[1:])` 统计每层出现次数，最大值即为最大宽度。
 3. 从 `x` 出发沿 `parent` 向上收集全部祖先到集合 `ancestors`，再从 `y` 出发沿 `parent` 上移直到命中 `ancestors`，得到 `lca` 后按 $2(\text{depth}[x] - \text{depth}[\text{lca}]) + (\text{depth}[y] - \text{depth}[\text{lca}])$ 输出结果。
 
+沿 `y` 的父指针上移时深度严格递减，因此首次命中的 `x` 的祖先必然深度最大，即为 $\operatorname{lca}(x, y)$；得到折返点后，由解法一的上下行拆分即可算出带权距离。
+
 ### 代码
 
 @include-code(./main.py, python)
@@ -123,6 +127,8 @@ flowchart TB
 - 空间复杂度：孩子邻接表、深度数组与祖先集合大小均不超过 $n$，总空间复杂度为 $O(n)$。
 
 ## 复杂度对比
+
+下表对比两种做法在预处理、单次查询与多组询问扩展下的时间与空间开销：
 
 | 维度 | 解法一（倍增 LCA） | 解法二（BFS + 祖先集合） |
 | --- | --- | --- |
@@ -135,4 +141,4 @@ flowchart TB
 
 ## 总结
 
-当树上路径的边权取决于移动方向（上行与下行代价不同），或者需要把一条完整路径拆成“点到公共祖先”的两段分别加权时，可以在 `lca(u, v)` 处把路径断成“$x \to w$ 的上行段”和“$w \to y$ 的下行段”两段独立处理。在只配备了标准无向距离函数 $\operatorname{dis}(u, v) = \text{dep}[u] + \text{dep}[v] - 2 \cdot \text{dep}[\operatorname{lca}(u, v)]$ 的模板里，也不必重写求距逻辑：先求出折返点 $w = \operatorname{lca}(x, y)$，利用点到自身祖先的距离恰好等于深度差的性质，把整体边数 $\operatorname{dis}(x, y)$ 与上行边数 $\operatorname{dis}(x, w)$ 做线性组合，就能把非对称的上下行代价直接拼出来。这种拆分成立的前提是路径在树上是唯一的，且同一方向上所有边的代价相同；若每条边各自带有不同的上下行边权，就需要改用树上前缀和来分别维护向根与向叶的权值和。
+当树上路径的边权取决于移动方向（上行与下行代价不同），或者需要把一条完整路径拆成“点到公共祖先”的两段分别加权时，可以在折返点 $w = \operatorname{lca}(x, y)$ 处把路径断成“$x \to w$ 的上行段”和“$w \to y$ 的下行段”两段独立处理。在只配备了标准无向距离函数 $\operatorname{dist}(u, v) = \text{dep}[u] + \text{dep}[v] - 2 \cdot \text{dep}[\operatorname{lca}(u, v)]$ 的模板里，也不必重写求距逻辑：利用点到自身祖先的距离恰好等于深度差的性质，把整体边数 $\operatorname{dist}(x, y)$ 与上行边数 $\operatorname{dist}(x, w)$ 做线性组合，就能把非对称的上下行代价直接拼出来。这种拆分成立的前提是路径在树上是唯一的，且同一方向上所有边的代价相同；若每条边各自带有不同的上下行边权，就需要改用树上前缀和来分别维护向根与向叶的权值和。
