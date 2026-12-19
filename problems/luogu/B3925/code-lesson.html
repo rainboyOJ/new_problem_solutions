@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B3925 小猫分鱼 · 倒推代码同步互动课</title>
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --surface: #ffffff;
+      --surface-soft: #f3efe6;
+      --border: #e3dccb;
+      --text: #1f2937;
+      --text-muted: #5b6472;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --primary-border: #93c5fd;
+      --outer-bg: #eef5ff;
+      --outer-border: #60a5fa;
+      --inner-bg: #fff6e6;
+      --inner-border: #f59e0b;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --ok-border: #86efac;
+      --fail: #b91c1c;
+      --fail-soft: #fee2e2;
+      --fail-border: #fca5a5;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --code-bg: #18202c;
+      --code-text: #e5edf8;
+      --code-hl: rgba(250, 204, 21, 0.24);
+      --code-hl-border: #facc15;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(31, 41, 55, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.6;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .page {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+
+    /* 顶部紧凑栏 */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--warn-soft);
+      border: 1px solid var(--inner-border);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .brand .sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      display: inline-block;
+    }
+    .tab-btn.done .tab-dot { background: #22c55e; }
+    .tab-btn.active .tab-dot { background: #fde047; }
+
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    /* 控制栏 */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .case-group, .play-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #1d4ed8;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn-ok:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .step-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+    }
+
+    .speed-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 主双栏舞台 */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1.05fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .stage-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .pill-outer { background: var(--outer-bg); border-color: var(--outer-border); color: #1d4ed8; }
+    .pill-inner { background: var(--inner-bg); border-color: var(--inner-border); color: #b45309; }
+    .pill-ok { background: var(--ok-soft); border-color: var(--ok-border); color: var(--ok); }
+    .pill-fail { background: var(--fail-soft); border-color: var(--fail-border); color: var(--fail); }
+    .pill-muted { background: var(--surface-soft); border-color: var(--border); color: var(--text-muted); }
+
+    /* 四张核心变量卡 */
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .vars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .var-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: #fdfcf9;
+      transition: border-color 0.08s, background 0.08s, transform 0.08s;
+    }
+
+    .var-card.changed {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .var-card.status-ok {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+
+    .var-card.status-fail {
+      border-color: var(--fail-border);
+      background: var(--fail-soft);
+    }
+
+    .var-card.status-fail .var-val {
+      color: var(--fail);
+    }
+
+    .var-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .var-role {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .var-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .var-diff {
+      font-size: 11px;
+      color: var(--text-muted);
+      min-height: 16px;
+    }
+
+    /* SVG 倒推画布 */
+    .svg-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f6ee 100%);
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .svg-scroll svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* 本步白话讲解 */
+    .narration {
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-left: 5px solid var(--primary);
+      background: #f0f6ff;
+      margin-bottom: 10px;
+    }
+
+    .narration.state-fail {
+      border-left-color: var(--fail);
+      background: #fef2f2;
+    }
+
+    .narration.state-ok {
+      border-left-color: var(--ok);
+      background: #f0fdf4;
+    }
+
+    .narration.state-inner {
+      border-left-color: var(--inner-border);
+      background: #fffbeb;
+    }
+
+    .narration-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .narration p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* 试探历史条 */
+    .attempts-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .attempt-tag {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .attempt-tag.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #1d4ed8;
+    }
+
+    .attempt-tag.failed {
+      border-color: var(--fail-border);
+      background: var(--fail-soft);
+      color: var(--fail);
+    }
+
+    .attempt-tag.passed {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    /* 代码同步栏 */
+    .code-shell {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      padding: 8px 0;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .code-line {
+      display: grid;
+      grid-template-columns: 22px 32px 1fr;
+      align-items: center;
+      padding: 1px 12px 1px 6px;
+      border-left: 4px solid transparent;
+      white-space: pre;
+      transition: background 0.15s;
+    }
+
+    .code-line.scope-outer {
+      border-left-color: #3b82f6;
+    }
+
+    .code-line.scope-inner {
+      border-left-color: #f59e0b;
+    }
+
+    .code-line.active {
+      background: var(--code-hl);
+      border-left-color: var(--code-hl-border);
+    }
+
+    .code-line.active.line-fail {
+      background: rgba(239, 68, 68, 0.32);
+      border-left-color: #f87171;
+    }
+
+    .code-line.active.line-ok {
+      background: rgba(34, 197, 94, 0.28);
+      border-left-color: #4ade80;
+    }
+
+    .code-ptr {
+      color: #facc15;
+      font-weight: 800;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .code-ln {
+      color: #64748b;
+      user-select: none;
+      text-align: right;
+      padding-right: 8px;
+      font-size: 12px;
+    }
+
+    .kw { color: #93c5fd; font-weight: 700; }
+    .cmt { color: #86a397; }
+    .num { color: #fca5a5; }
+    .var-hl {
+      border-bottom: 1px dashed rgba(253, 224, 71, 0.65);
+      cursor: pointer;
+    }
+
+    .code-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .code-tip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* 第二页：预测与对比实验 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .choice-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fdfcf9;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .choice-label:hover {
+      border-color: var(--primary-border);
+      background: #f5f9ff;
+    }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--ok-soft); border: 1px solid var(--ok-border); color: #14532d; }
+    .feedback-box.err { background: var(--fail-soft); border: 1px solid var(--fail-border); color: #7f1d1d; }
+    .feedback-box.info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: #1e3a8a; }
+
+    .sim-output {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      font-size: 13px;
+      min-height: 150px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+    }
+
+    /* 第三页：按需折叠区 */
+    details.fold {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    details.fold summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.fold summary::after {
+      content: "展开 ▾";
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    details.fold[open] summary::after {
+      content: "收起 ▴";
+    }
+
+    .fold-body {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    table.map-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    table.map-table th, table.map-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    table.map-table th {
+      background: var(--surface-soft);
+    }
+
+    /* 第四页：三类掌握验收 */
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .field-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      margin: 10px 0;
+    }
+
+    .text-input {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      width: 110px;
+      background: #ffffff;
+    }
+
+    .code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      border: 1px solid #64748b;
+      border-radius: 6px;
+      padding: 3px 8px;
+      background: #0f172a;
+      color: #fde047;
+      width: 210px;
+      max-width: 100%;
+      font-size: 13px;
+    }
+
+    textarea.reason-box {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 6px;
+      resize: vertical;
+    }
+
+    .checklist {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-ligatures: none;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.92em;
+    }
+
+    .muted-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🐱</div>
+        <div>
+          <h1>B3925 小猫分鱼 · 倒推代码同步互动课</h1>
+          <div class="sub">看清 <span class="inline-code">for (last_share = 1; ; last_share++)</span>、<span class="inline-code">ok</span>、<span class="inline-code">break</span> 与 <span class="inline-code">return</span> 怎么一起工作</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="学习单元导航">
+        <button class="tab-btn active" data-tab="stage" id="tab-stage"><span class="tab-dot"></span>1. 倒推同步台</button>
+        <button class="tab-btn" data-tab="compare" id="tab-compare"><span class="tab-dot"></span>2. 预测与出口对比</button>
+        <button class="tab-btn" data-tab="notes" id="tab-notes"><span class="tab-dot"></span>3. 原理与完整源码</button>
+        <button class="tab-btn" data-tab="mastery" id="tab-mastery"><span class="tab-dot"></span>4. 闯关验收（3题）</button>
+      </nav>
+    </header>
+
+    <!-- ==================== 单元 1：首屏同步演示台 ==================== -->
+    <section class="panel active" id="panel-stage" aria-label="倒推同步台">
+      <div class="controls-bar">
+        <div class="case-group" role="group" aria-label="选择演示案例">
+          <span class="muted-note">案例：</span>
+          <button class="chip-btn active" data-case="sample2">样例 2：N=3, rem=1（推荐）</button>
+          <button class="chip-btn" data-case="sample1">样例 1：N=2, rem=1</button>
+          <button class="chip-btn" data-case="teach0">教学例：N=3, rem=0</button>
+        </div>
+        <div class="play-group">
+          <button class="btn" id="btn-prev" title="快捷键：左方向键">← 上一步</button>
+          <button class="btn btn-primary" id="btn-next" title="快捷键：右方向键">下一步 →</button>
+          <button class="btn" id="btn-play" title="快捷键：空格">▶ 自动播放</button>
+          <button class="btn" id="btn-next-round">跳到下一轮试探</button>
+          <button class="btn" id="btn-reset">重置</button>
+          <span class="step-badge" id="step-counter">第 1 / 1 步</span>
+          <label class="speed-wrap">速度
+            <input type="range" id="speed-range" min="350" max="1800" step="150" value="950" aria-label="自动播放间隔毫秒" />
+          </label>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <!-- 左栏：可视化倒推舞台 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="case-title">样例 2（原题）：3 只小猫，每次扔掉 1 条鱼</h2>
+            <span class="pill pill-outer" id="phase-pill">外层试探中</span>
+          </div>
+
+          <!-- 4 个核心变量实时卡片 -->
+          <div class="vars-grid" aria-label="核心变量实时数值">
+            <div class="var-card" id="vc-last_share">
+              <div class="var-name">last_share</div>
+              <div class="var-role">最后一只猫拿走几条</div>
+              <div class="var-val" id="vv-last_share">-</div>
+              <div class="var-diff" id="vd-last_share">外层从 1 开始试</div>
+            </div>
+            <div class="var-card" id="vc-fish">
+              <div class="var-name">fish</div>
+              <div class="var-role">当前倒推到的总鱼数</div>
+              <div class="var-val" id="vv-fish">-</div>
+              <div class="var-diff" id="vd-fish">等待计算</div>
+            </div>
+            <div class="var-card" id="vc-cat">
+              <div class="var-name">cat</div>
+              <div class="var-role">正在倒推第几只猫</div>
+              <div class="var-val" id="vv-cat">-</div>
+              <div class="var-diff" id="vd-cat">内层从 n-1 到 1</div>
+            </div>
+            <div class="var-card" id="vc-ok">
+              <div class="var-name">ok</div>
+              <div class="var-role">本轮倒推是否顺利</div>
+              <div class="var-val" id="vv-ok">-</div>
+              <div class="var-diff" id="vd-ok">每轮先重置为 true</div>
+            </div>
+          </div>
+
+          <!-- 动态计算生成的 SVG 倒推链条 -->
+          <div class="svg-scroll" aria-label="小猫分鱼倒推过程图示">
+            <svg id="cat-svg" viewBox="0 0 680 235" width="680" height="235" role="img" aria-label="从最后一只小猫向第1只小猫倒推总鱼数的示意图"></svg>
+          </div>
+
+          <!-- 跟随当前步骤的白话讲解 -->
+          <div class="narration" id="narration-box" aria-live="polite">
+            <div class="narration-head" id="narration-title">准备出发</div>
+            <p id="narration-text">点击「下一步」，观察外层循环如何试探一个 last_share，内层循环如何逐只猫倒推验证。</p>
+          </div>
+
+          <!-- 试探轮次快速跳转 -->
+          <div class="attempts-bar" id="attempts-bar" aria-label="外层试探轮次记录"></div>
+        </div>
+
+        <!-- 右栏：同步高亮的真实源码 solve() -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">真实源码同步（<span class="inline-code">B3925/main.cpp</span>）</h2>
+            <span class="pill pill-muted">第 16–39 行</span>
+          </div>
+
+          <div class="code-shell" id="code-view" aria-label="solve 函数代码高亮视图"></div>
+
+          <div class="code-legend">
+            <span><span class="pill pill-outer">蓝色左边框</span> 外层无限试探 <span class="inline-code">for (last_share=1; ; last_share++)</span></span>
+            <span><span class="pill pill-inner">橙色左边框</span> 内层逐猫倒推 <span class="inline-code">for (cat=n-1; cat&gt;=1; cat--)</span></span>
+          </div>
+
+          <div class="code-tip" id="code-tip">
+            💡 <strong>观察重点</strong>：外层 <span class="inline-code">for</span> 的中间故意留空（没有上限），因为我们不知道要试到几；一旦某轮内层全部通过（<span class="inline-code">ok == true</span>），第 35 行的 <span class="inline-code">return;</span> 会直接结束函数，外层循环立刻停止！点击上方带虚线的关键词可查看作用。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 单元 2：预测与出口大对比 ==================== -->
+    <section class="panel" id="panel-compare" aria-label="预测与出口对比">
+      <div class="two-col">
+        <!-- 预测互动：先看懂 last_share = 1，再预测 last_share = 2 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">小预测：轮到 <span class="inline-code">last_share = 2</span> 时怎么走？</h2>
+            <span class="pill pill-inner">基于样例 2：N=3, rem=1</span>
+          </div>
+          <p style="margin-top:0; font-size:14px;">
+            刚才我们看到 <span class="inline-code">last_share = 1</span> 在第 1 只猫前失败，执行了第 27 行 <span class="inline-code">break;</span>。
+            现在外层回到第 18 行，把 <span class="inline-code">last_share</span> 加 1 变成 <strong>2</strong>：
+          </p>
+          <p style="font-size:14px; background:var(--surface-soft); padding:8px 10px; border-radius:8px; margin:8px 0;">
+            第 20 行算出：<span class="inline-code">fish = 2 * 3 + 1 = 7</span>，第 21 行重置 <span class="inline-code">ok = true</span>。<br />
+            进入内层 <span class="inline-code">cat = 2</span>，检查 <span class="inline-code">7 % (3 - 1) != 0</span>（也就是 <span class="inline-code">7 % 2 != 0</span>）。
+          </p>
+          <div class="choice-list" id="pred-choices">
+            <label class="choice-label">
+              <input type="radio" name="pred1" value="a" />
+              <span><strong>A.</strong> 条件成立，执行 <span class="inline-code">ok = false; break;</span> 跳出内层，然后跳过 <span class="inline-code">if (ok)</span>，外层继续试 <span class="inline-code">last_share = 3</span>。</span>
+            </label>
+            <label class="choice-label">
+              <input type="radio" name="pred1" value="b" />
+              <span><strong>B.</strong> 条件成立，执行 <span class="inline-code">break;</span> 后直接退出整个 <span class="inline-code">solve()</span> 函数，什么都不输出。</span>
+            </label>
+            <label class="choice-label">
+              <input type="radio" name="pred1" value="c" />
+              <span><strong>C.</strong> 条件不成立，继续算 <span class="inline-code">fish = 7 / 2 * 3 + 1 = 10</span>，再检查 <span class="inline-code">cat = 1</span>。</span>
+            </label>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-check-pred">提交预测</button>
+            <button class="btn" id="btn-jump-round2">跳到同步台看 last_share = 2</button>
+          </div>
+          <div class="feedback-box" id="pred-feedback"></div>
+        </div>
+
+        <!-- 反例实验器：改坏代码会发生什么 -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">动手实验：如果改掉 <span class="inline-code">return</span> 或 <span class="inline-code">ok</span> 会怎样？</h2>
+            <span class="pill pill-outer">N=3, rem=1 真实模拟</span>
+          </div>
+          <p class="muted-note" style="margin-top:0;">点下面 4 个版本，直接看程序运行前 12 轮外层试探的输出结果（由模型按真实 C++ 逻辑运行）：</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;" id="exp-btns">
+            <button class="chip-btn active" data-exp="normal">正常代码（有 return）</button>
+            <button class="chip-btn" data-exp="no-return">反例 1：删掉 return;</button>
+            <button class="chip-btn" data-exp="ok-outside">反例 2：ok=true 放外层外面</button>
+            <button class="chip-btn" data-exp="outer-break">思考：把 return 换成 break</button>
+          </div>
+          <div class="sim-output" id="exp-output"></div>
+          <div class="code-tip" id="exp-explain"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 单元 3：按需展开区 ==================== -->
+    <section class="panel" id="panel-notes" aria-label="原理与完整源码">
+      <details class="fold" open>
+        <summary>1. 变量与语句对照表（把代码翻译成小猫分鱼的话）</summary>
+        <div class="fold-body">
+          <table class="map-table">
+            <thead>
+              <tr><th>代码里的写法</th><th>在分鱼故事里代表什么</th><th>为什么不能省或改错</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="inline-code">for (long long last_share = 1; ; last_share++)</span></td>
+                <td>从 1 条开始，依次试探“最后一只猫拿走几条鱼”</td>
+                <td>因为答案可能很大，事先不知道上限；中间留空表示“一直试，直到找到答案由 <span class="inline-code">return;</span> 喊停”。</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">long long fish = last_share * n + rem;</span></td>
+                <td>算出最后一只猫分鱼之前，堆里剩下的总鱼数</td>
+                <td>最后一只猫把鱼分成 <span class="inline-code">n</span> 份（每份 <span class="inline-code">last_share</span> 条），外加扔掉的 <span class="inline-code">rem</span> 条。</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">bool ok = true;</span></td>
+                <td>给本轮试探发一张全新的“通行证”</td>
+                <td><strong>必须写在外层循环里面</strong>！否则上一轮失败把 <span class="inline-code">ok</span> 变成 <span class="inline-code">false</span> 后，后面永远恢复不了。</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">if (fish % (n - 1) != 0) { ok = false; break; }</span></td>
+                <td>检查剩下的鱼能否刚好分成 <span class="inline-code">n - 1</span> 份；不能就撕掉通行证并立刻放弃本轮</td>
+                <td><span class="inline-code">break;</span> 只退出<strong>内层</strong>循环，让外层去试下一个 <span class="inline-code">last_share</span>；绝不能在这里写 <span class="inline-code">return;</span>。</td>
+              </tr>
+              <tr>
+                <td><span class="inline-code">if (ok) { cout &lt;&lt; fish &lt;&lt; '\n'; return; }</span></td>
+                <td>如果倒推完第 1 只猫通行证还在，就输出答案并立刻结束 <span class="inline-code">solve()</span></td>
+                <td>这是外层无限循环的<strong>真正出口</strong>。因为 <span class="inline-code">last_share</span> 从小到大试，第一个通过的一定是最小值。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>2. 为什么第一个触发 return 的一定是最少鱼数？</summary>
+        <div class="fold-body">
+          <p>每倒推一只猫，鱼的总数都按 <span class="inline-code">fish = fish / (n - 1) * n + rem</span> 变大。所以最后一只猫拿的 <span class="inline-code">last_share</span> 越大，倒推回开头得到的初始总鱼数也严格越大。</p>
+          <p>以 <span class="inline-code">N = 3, rem = 1</span> 为例，前三个合法解分别是：</p>
+          <ul>
+            <li><span class="inline-code">last_share = 3</span> → 初始鱼数 <strong>25</strong>（第一个合法，立刻 <span class="inline-code">return;</span>）</li>
+            <li><span class="inline-code">last_share = 7</span> → 初始鱼数 <strong>52</strong>（更大）</li>
+            <li><span class="inline-code">last_share = 11</span> → 初始鱼数 <strong>79</strong>（更大）</li>
+          </ul>
+          <p>因此从 <span class="inline-code">1</span> 开始每次加 <span class="inline-code">1</span> 试探，遇到的第一个合法解一定是最小值。</p>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>3. 边界与数据类型：为什么要用 long long？</summary>
+        <div class="fold-body">
+          <p>题目范围是 <span class="inline-code">0 &lt; N &lt; 10</span>，<span class="inline-code">rem &lt; N</span>。当 <span class="inline-code">N = 9, rem = 8</span> 时，最小答案是 <span class="inline-code">387420425</span>（约 3.87 亿），计算中间步骤 <span class="inline-code">fish / 8 * 9</span> 若遇到更大中间值，使用 <span class="inline-code">long long</span> 可以彻底避免 32 位 <span class="inline-code">int</span> 溢出风险。</p>
+          <p>当 <span class="inline-code">N = 1, rem = 0</span> 时，内层循环 <span class="inline-code">for (int cat = 0; cat &gt;= 1; cat--)</span> 不会执行，因此不会发生除以 <span class="inline-code">n - 1 = 0</span> 的错误，直接输出 <span class="inline-code">1</span>。</p>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>4. 完整目标源码（problems/luogu/B3925/main.cpp，第 1–47 行）</summary>
+        <div class="fold-body">
+          <div class="code-shell" id="full-code-view"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== 单元 4：三类掌握验收 ==================== -->
+    <section class="panel" id="panel-mastery" aria-label="三类掌握验收">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header" style="margin-bottom:4px;">
+          <h2 class="card-title">掌握验收（共 3 题，涵盖推演、解释与代码应用）</h2>
+          <span class="pill pill-muted" id="mastery-status">待作答：0 / 3 题已提交</span>
+        </div>
+        <p class="muted-note" style="margin:0;">看完动画不等于已经掌握。请学生独立完成下面 3 道题；答错时会指出卡在哪一步，并可一键回到对应演示区复习。</p>
+      </div>
+
+      <!-- 验收 1：新例推演 -->
+      <div class="quiz-card" id="quiz-1">
+        <h2><span class="pill pill-outer">验收 1 · 新例推演</span> 换一个没演示过的小例子：<span class="inline-code">N = 3, rem = 2</span></h2>
+        <p style="margin-top:4px; font-size:14px;">
+          现在有 <strong>3 只小猫</strong>，每次分鱼都多了 <strong>2 条</strong>扔进海里。请按 <span class="inline-code">main.cpp</span> 的顺序自己手算一遍：
+        </p>
+        <div class="field-row">
+          <label>① 当 <span class="inline-code">last_share = 1</span> 时，第 20 行算出的 <span class="inline-code">fish</span> =
+            <input type="number" class="text-input" id="q1-fish1" placeholder="填数字" />
+          </label>
+          <label>它会在第几只猫（<span class="inline-code">cat</span> 的值）检查整除时触发 <span class="inline-code">break</span>？
+            <select class="text-input" id="q1-cat1">
+              <option value="">请选择</option>
+              <option value="2">cat = 2（第2只猫）</option>
+              <option value="1">cat = 1（第1只猫）</option>
+              <option value="none">不会失败</option>
+            </select>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>② 第一个触发 <span class="inline-code">return;</span> 的 <span class="inline-code">last_share</span> =
+            <input type="number" class="text-input" id="q1-ans-k" placeholder="填数字" />
+          </label>
+          <label>此时最终输出的初始鱼数 <span class="inline-code">fish</span> =
+            <input type="number" class="text-input" id="q1-ans-fish" placeholder="填数字" />
+          </label>
+        </div>
+        <button class="btn btn-primary" id="btn-q1">检查推演结果</button>
+        <button class="btn" id="btn-q1-back">回到同步台复习</button>
+        <div class="feedback-box" id="fb-q1"></div>
+      </div>
+
+      <!-- 验收 2：关键条件解释 -->
+      <div class="quiz-card" id="quiz-2">
+        <h2><span class="pill pill-inner">验收 2 · 关键条件解释</span> 外层 <span class="inline-code">for (;; )</span>、<span class="inline-code">ok</span> 与 <span class="inline-code">return</span></h2>
+        <p style="margin-top:4px; font-size:14px;"><strong>2A. 判断题：</strong>如果把第 21 行的 <span class="inline-code">bool ok = true;</span> 移到外层 <span class="inline-code">for</span> 的<strong>前面</strong>，运行样例 2（<span class="inline-code">N = 3, rem = 1</span>）会发生什么？</p>
+        <div class="choice-list">
+          <label class="choice-label"><input type="radio" name="q2a" value="same" /><span>结果不变，仍然输出 25，因为 <span class="inline-code">last_share = 3</span> 时整除都会成功。</span></label>
+          <label class="choice-label"><input type="radio" name="q2a" value="loop" /><span>永远不会输出 25 并陷入死循环，因为 <span class="inline-code">last_share = 1</span> 失败把 <span class="inline-code">ok</span> 改成 <span class="inline-code">false</span> 后，再也没有改回 <span class="inline-code">true</span>。</span></label>
+          <label class="choice-label"><input type="radio" name="q2a" value="wrong" /><span>会错误地把 <span class="inline-code">last_share = 1</span> 的 7 直接输出。</span></label>
+        </div>
+
+        <p style="margin:12px 0 4px; font-size:14px;"><strong>2B. 讲给同桌听（开放解释）：</strong>为什么外层 <span class="inline-code">for (long long last_share = 1; ; last_share++)</span> 不用写结束条件，并且第一次执行 <span class="inline-code">return;</span> 输出的就一定是<strong>最少</strong>的鱼数？</p>
+        <textarea class="reason-box" id="q2-open" placeholder="用自己的话写 1~2 句话说明理由..."></textarea>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btn-q2">提交并核对要点</button>
+          <button class="btn" id="btn-q2-exp">去「出口对比」看反例 2</button>
+        </div>
+        <div class="feedback-box" id="fb-q2"></div>
+      </div>
+
+      <!-- 验收 3：核心代码应用 -->
+      <div class="quiz-card" id="quiz-3">
+        <h2><span class="pill pill-ok">验收 3 · 核心代码应用</span> 补全 <span class="inline-code">solve()</span> 的 3 处关键控制语句</h2>
+        <p style="margin-top:4px; font-size:14px;">
+          下面是一段缺少 3 处关键语句的 C++14 核心代码，请填上正确的语句并简述为什么不能把第②空写成 <span class="inline-code">return;</span>：
+        </p>
+        <div class="code-shell" style="padding:12px 14px; line-height:1.9;">
+<div><span class="kw">for</span> (<span class="kw">long long</span> last_share = <span class="num">1</span>; ; last_share++) {</div>
+<div>    <span class="kw">long long</span> fish = last_share * n + rem;</div>
+<div>    <input type="text" class="code-input" id="q3-blank1" placeholder="① 初始化本轮标记" aria-label="第一空：初始化本轮标记" /> <span class="cmt">// 每轮试探前重置标记</span></div>
+<div>    <span class="kw">for</span> (<span class="kw">int</span> cat = (<span class="kw">int</span>) n - <span class="num">1</span>; cat &gt;= <span class="num">1</span>; cat--) {</div>
+<div>        <span class="kw">if</span> (fish % (n - <span class="num">1</span>) != <span class="num">0</span>) {</div>
+<div>            ok = <span class="kw">false</span>;</div>
+<div>            <input type="text" class="code-input" id="q3-blank2" placeholder="② 结束内层倒推" aria-label="第二空：结束内层倒推" /> <span class="cmt">// 放弃本轮，去试下一个 last_share</span></div>
+<div>        }</div>
+<div>        fish = fish / (n - <span class="num">1</span>) * n + rem;</div>
+<div>    }</div>
+<div>    <span class="kw">if</span> (ok) {</div>
+<div>        cout &lt;&lt; fish &lt;&lt; <span class="num">'\n'</span>;</div>
+<div>        <input type="text" class="code-input" id="q3-blank3" placeholder="③ 结束整个外层试探" aria-label="第三空：结束整个外层试探" /> <span class="cmt">// 找到最小答案，立刻停止</span></div>
+<div>    }</div>
+<div>}</div>
+        </div>
+        <label style="display:block; margin-top:10px; font-size:14px;">
+          简述理由：为什么第②空不能写成 <span class="inline-code">return;</span>？
+          <textarea class="reason-box" id="q3-reason" placeholder="例如：如果第②空写成 return;，在 last_share = 1 失败时就会..."></textarea>
+        </label>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btn-q3">核对代码填空</button>
+          <button class="btn" id="btn-copy-report">复制全部作答给老师/AI 评阅</button>
+        </div>
+        <p class="muted-note" style="margin:6px 0 0;">说明：此处仅对 3 个空位的常见等价 C++ 语句做规则核对，并非真实编译器评测；理由部分需结合参考要点或交由老师/AI 评阅。</p>
+        <div class="feedback-box" id="fb-q3"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ==================== 1. 真实源码快照（与 problems/luogu/B3925/main.cpp 严格一致） ====================
+    const FULL_SOURCE_LINES = [
+      '/**',
+      ' * Author by Rainboy blog: https://rainboylv.com github: https://github.com/rainboylvx',
+      ' * rbook: -> https://rbook.roj.ac.cn  https://rbook2.roj.ac.cn',
+      ' * rainboy的学习导航网站: https://idx.roj.ac.cn',
+      ' * create_at: 2026-12-19 09:42',
+      ' * update_at: 2026-12-19 09:50',
+      ' */',
+      '#include <bits/stdc++.h>',
+      'using namespace std;',
+      '',
+      'long long n;   // 小猫数量',
+      'long long rem; // 每次分鱼后扔入海中的鱼数',
+      '',
+      '// 从最后一只小猫拿走的鱼数出发，从小到大枚举并倒推验证',
+      'void solve() {',
+      '    cin >> n >> rem;',
+      '',
+      '    for (long long last_share = 1; ; last_share++) {',
+      '        // 第 n 只小猫分鱼前，堆里至少有 last_share * n + rem 条鱼',
+      '        long long fish = last_share * n + rem;',
+      '        bool ok = true;',
+      '',
+      '        // 倒推第 n-1 只到第 1 只小猫分鱼前的总数',
+      '        for (int cat = (int) n - 1; cat >= 1; cat--) {',
+      '            // 上一只小猫拿走 1 份后留下 n-1 份，所以当前鱼数必须能被 n-1 整除',
+      '            if (fish % (n - 1) != 0) {',
+      '                ok = false;',
+      '                break;',
+      '            }',
+      '            fish = fish / (n - 1) * n + rem;',
+      '        }',
+      '',
+      '        if (ok) {',
+      '            cout << fish << \'\\n\';',
+      '            return;',
+      '        }',
+      '    }',
+      '}',
+      '',
+      'int main() {',
+      '    ios::sync_with_stdio(false);',
+      '    cin.tie(nullptr);',
+      '',
+      '    solve();',
+      '',
+      '    return 0;',
+      '}'
+    ];
+
+    const CASES = {
+      sample2: { n: 3, rem: 1, label: '样例 2（原题）：3 只小猫，每次扔掉 1 条鱼' },
+      sample1: { n: 2, rem: 1, label: '样例 1（原题）：2 只小猫，每次扔掉 1 条鱼' },
+      teach0:  { n: 3, rem: 0, label: '教学例（不扔鱼）：3 只小猫，每次扔掉 0 条鱼' }
+    };
+
+    // ==================== 2. 精确按 main.cpp 逻辑生成每一步执行轨迹 ====================
+    function buildTrace(n, rem) {
+      const steps = [];
+      const roundStarts = []; // { round, stepIndex, status, finalFish }
+      const MAX_ROUNDS = 40;
+
+      for (let last_share = 1; last_share <= MAX_ROUNDS; last_share++) {
+        const roundIdx = roundStarts.length;
+        roundStarts.push({ round: last_share, stepIndex: steps.length, status: 'pending', finalFish: null });
+
+        // 构造每只猫的初始画面节点：索引 1..n
+        const makeNodes = () => {
+          const arr = [];
+          for (let c = 1; c <= n; c++) {
+            arr.push({ cat: c, fishBefore: null, status: 'idle', note: '' });
+          }
+          return arr;
+        };
+        let nodes = makeNodes();
+        const cloneNodes = () => nodes.map(x => ({ ...x }));
+
+        // Step A: 外层 for 进入本轮
+        steps.push({
+          line: 18,
+          phase: 'outer',
+          round: last_share,
+          vars: { last_share, fish: null, cat: null, ok: null },
+          prevVars: { last_share: last_share === 1 ? null : last_share - 1, fish: null, cat: null, ok: null },
+          changed: ['last_share'],
+          nodes: cloneNodes(),
+          activeCat: n,
+          arrowInfo: null,
+          title: last_share === 1
+            ? `第 18 行：外层开始第 1 轮试探（last_share = 1）`
+            : `第 18 行：外层执行 last_share++，试探 last_share = ${last_share}`,
+          text: last_share === 1
+            ? `外层 for 中间没有写结束条件，先假设最后第 ${n} 只小猫拿走 1 条鱼，看看能不能顺利倒推回第 1 只猫。`
+            : `上一轮失败了，但外层循环没有停！现在把 last_share 加 1 变成 ${last_share}，开始新一轮试探。`
+        });
+
+        // Step B: 第 20 行计算最后一只猫分鱼前的鱼数 + 第 21 行重置 ok = true
+        let fish = last_share * n + rem;
+        nodes[n - 1] = {
+          cat: n,
+          fishBefore: fish,
+          status: 'ok',
+          note: `${last_share}×${n}+${rem}=${fish}`
+        };
+        steps.push({
+          line: 20,
+          phase: 'outer',
+          round: last_share,
+          vars: { last_share, fish, cat: null, ok: null },
+          prevVars: { last_share, fish: null, cat: null, ok: null },
+          changed: ['fish'],
+          nodes: cloneNodes(),
+          activeCat: n,
+          arrowInfo: null,
+          title: `第 20 行：算出第 ${n} 只猫分鱼前有 ${fish} 条鱼`,
+          text: `最后第 ${n} 只猫拿走 ${last_share} 条，说明它分成了 ${n} 份每份 ${last_share} 条，再加上扔掉的 ${rem} 条：fish = ${last_share} × ${n} + ${rem} = ${fish}。`
+        });
+
+        let ok = true;
+        steps.push({
+          line: 21,
+          phase: 'outer',
+          round: last_share,
+          vars: { last_share, fish, cat: null, ok },
+          prevVars: { last_share, fish, cat: null, ok: null },
+          changed: ['ok'],
+          nodes: cloneNodes(),
+          activeCat: n,
+          arrowInfo: null,
+          title: `第 21 行：发一张全新通行证 ok = true`,
+          text: `每开始一轮新试探，都要先把 ok 设为 true（假设本轮能顺利倒推到底），后面只要哪一步除不尽，就把 ok 改成 false。`
+        });
+
+        // 内层循环：cat 从 n-1 倒推到 1
+        for (let cat = n - 1; cat >= 1; cat--) {
+          nodes[cat - 1] = { cat, fishBefore: null, status: 'checking', note: `检查 ${fish} % ${n - 1}` };
+          const remMod = fish % (n - 1);
+
+          steps.push({
+            line: 26,
+            phase: 'inner',
+            round: last_share,
+            vars: { last_share, fish, cat, ok },
+            prevVars: { last_share, fish, cat: cat === n - 1 ? null : cat + 1, ok },
+            changed: ['cat'],
+            nodes: cloneNodes(),
+            activeCat: cat,
+            arrowInfo: {
+              fromCat: cat + 1,
+              toCat: cat,
+              expr: `${fish} % ${n - 1} = ${remMod}`,
+              ok: remMod === 0
+            },
+            title: `第 26 行：倒推第 ${cat} 只猫——检查 ${fish} 能否被 ${n - 1} 整除`,
+            text: `第 ${cat} 只猫拿走 1 份后，把剩下的 ${n - 1} 份（共 ${fish} 条鱼）留给第 ${cat + 1} 只猫。计算 ${fish} % ${n - 1} = ${remMod}，${remMod === 0 ? '正好整除！' : '除不尽，说明本轮猜的 last_share 不可能成立！'}`
+          });
+
+          if (remMod !== 0) {
+            ok = false;
+            nodes[cat - 1] = { cat, fishBefore: null, status: 'fail', note: `${fish}%${n - 1}=${remMod}≠0` };
+            steps.push({
+              line: 27,
+              phase: 'fail',
+              round: last_share,
+              vars: { last_share, fish, cat, ok },
+              prevVars: { last_share, fish, cat, ok: true },
+              changed: ['ok'],
+              nodes: cloneNodes(),
+              activeCat: cat,
+              arrowInfo: {
+                fromCat: cat + 1,
+                toCat: cat,
+                expr: `${fish} ÷ ${n - 1} 有余数 ${remMod}`,
+                ok: false
+              },
+              title: `第 27–28 行：ok = false; break;（只跳出内层！）`,
+              text: `先把通行证改成 ok = false，再执行 break 立刻结束内层小猫循环——注意：break 只退出橙色的内层循环，不会退出外层 for (;;)，下一步会跳到第 33 行检查 if (ok)。`
+            });
+            break;
+          }
+
+          const share = fish / (n - 1);
+          const nextFish = share * n + rem;
+          nodes[cat - 1] = {
+            cat,
+            fishBefore: nextFish,
+            status: 'ok',
+            note: `${fish}÷${n - 1}×${n}+${rem}=${nextFish}`
+          };
+          steps.push({
+            line: 30,
+            phase: 'inner',
+            round: last_share,
+            vars: { last_share, fish: nextFish, cat, ok },
+            prevVars: { last_share, fish, cat, ok },
+            changed: ['fish'],
+            nodes: cloneNodes(),
+            activeCat: cat,
+            arrowInfo: {
+              fromCat: cat + 1,
+              toCat: cat,
+              expr: `${fish}÷${n - 1}=${share} → ×${n}+${rem}=${nextFish}`,
+              ok: true
+            },
+            title: `第 30 行：整除通过！还原第 ${cat} 只猫分鱼前有 ${nextFish} 条`,
+            text: `每份是 ${fish} ÷ ${n - 1} = ${share} 条，乘以 ${n} 份再加上扔掉的 ${rem} 条，得到 fish = ${nextFish}。${cat > 1 ? `继续往前倒推第 ${cat - 1} 只猫。` : '所有猫都倒推完了，离开内层循环！'}`
+          });
+          fish = nextFish;
+        }
+
+        // 第 33 行：判断 if (ok)
+        if (ok) {
+          roundStarts[roundIdx].status = 'passed';
+          roundStarts[roundIdx].finalFish = fish;
+          steps.push({
+            line: 33,
+            phase: 'ok',
+            round: last_share,
+            vars: { last_share, fish, cat: null, ok },
+            prevVars: { last_share, fish, cat: 1, ok },
+            changed: [],
+            nodes: cloneNodes(),
+            activeCat: 1,
+            arrowInfo: null,
+            title: `第 33 行：检查 if (ok) —— 通行证为 true！`,
+            text: `从第 ${n} 只猫一路倒推到第 1 只猫全部整除成功，ok 依然是 true！准备进入 if 里面输出答案并终止外层循环。`
+          });
+          steps.push({
+            line: 35,
+            phase: 'ok',
+            round: last_share,
+            vars: { last_share, fish, cat: null, ok },
+            prevVars: { last_share, fish, cat: null, ok },
+            changed: [],
+            nodes: cloneNodes(),
+            activeCat: 1,
+            arrowInfo: null,
+            title: `第 34–35 行：输出 ${fish}，然后 return; 结束整个 solve()！`,
+            text: `cout 输出最少鱼数 ${fish}，紧接着执行 return; 直接离开 solve() 函数——这就是外层 for (last_share = 1; ; last_share++) 的真正出口！因为从 1 开始试，第一个成功的一定是最少鱼数。`
+          });
+          break;
+        } else {
+          roundStarts[roundIdx].status = 'failed';
+          steps.push({
+            line: 33,
+            phase: 'fail',
+            round: last_share,
+            vars: { last_share, fish, cat: null, ok },
+            prevVars: { last_share, fish, cat: null, ok },
+            changed: [],
+            nodes: cloneNodes(),
+            activeCat: null,
+            arrowInfo: null,
+            title: `第 33 行：检查 if (ok) —— ok 是 false，跳过 return`,
+            text: `因为 ok 变成了 false，不进入 if，也不会执行 return。接下来自动回到第 18 行执行 last_share++，继续试探下一个数 ${last_share + 1}！`
+          });
+        }
+      }
+
+      return { steps, roundStarts };
+    }
+
+    // ==================== 3. 代码渲染与语法着色 ====================
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCppLine(raw, interactive) {
+      let s = escapeHtml(raw);
+      const cmtIdx = s.indexOf('//');
+      let codePart = cmtIdx >= 0 ? s.slice(0, cmtIdx) : s;
+      let cmtPart = cmtIdx >= 0 ? `<span class="cmt">${s.slice(cmtIdx)}</span>` : '';
+
+      codePart = codePart
+        .replace(/\b(void|for|long|int|bool|if|true|false|break|return|using|namespace|std)\b/g, '<span class="kw">$1</span>')
+        .replace(/\b(\d+)\b/g, '<span class="num">$1</span>');
+
+      if (interactive) {
+        codePart = codePart
+          .replace(/\blast_share\b/g, '<span class="var-hl" data-tip="last_share">last_share</span>')
+          .replace(/\bfish\b/g, '<span class="var-hl" data-tip="fish">fish</span>')
+          .replace(/\bcat\b/g, '<span class="var-hl" data-tip="cat">cat</span>')
+          .replace(/\bok\b/g, '<span class="var-hl" data-tip="ok">ok</span>')
+          .replace(/<span class="kw">break<\/span>/g, '<span class="kw var-hl" data-tip="break">break</span>')
+          .replace(/<span class="kw">return<\/span>/g, '<span class="kw var-hl" data-tip="return">return</span>');
+      }
+      return codePart + cmtPart;
+    }
+
+    const KEYWORD_TIPS = {
+      last_share: '外层变量 last_share：假设最后一只猫拿走几条鱼。外层从 1 开始每次 +1 试探，所以第一个成功的方案一定最少。',
+      fish: '变量 fish：随着倒推不断更新，先表示第 n 只猫分鱼前的总数，每过内层一步就更新为前一只猫分鱼前的总数。',
+      cat: '内层变量 cat：记录当前正在倒推哪一只猫（从 n - 1 一直减到 1）。',
+      ok: '开关变量 ok：本轮试探的“通行证”。每轮开始前必须重置为 true；只要中途某只猫除不尽，就改成 false。',
+      break: '内层的 break：只退出橙色的内层循环（放弃本轮 last_share），接着会跳到第 33 行，再回到第 18 行试下一个 last_share！',
+      return: '第 35 行的 return：直接结束整个 solve() 函数，相当于把外层没有写结束条件的 for (;; ) 一起关掉！'
+    };
+
+    function renderSolveCode() {
+      const container = document.getElementById('code-view');
+      const linesHtml = [];
+      for (let ln = 16; ln <= 38; ln++) {
+        const raw = FULL_SOURCE_LINES[ln - 1];
+        let scope = '';
+        if (ln >= 24 && ln <= 31) scope = 'scope-inner';
+        else if (ln >= 18 && ln <= 37) scope = 'scope-outer';
+        linesHtml.push(
+          `<div class="code-line ${scope}" data-line="${ln}">` +
+          `<span class="code-ptr" id="ptr-${ln}"></span>` +
+          `<span class="code-ln">${ln}</span>` +
+          `<span>${highlightCppLine(raw, true)}</span>` +
+          `</div>`
+        );
+      }
+      container.innerHTML = linesHtml.join('');
+
+      container.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-tip]');
+        if (!el) return;
+        const key = el.getAttribute('data-tip');
+        const tipBox = document.getElementById('code-tip');
+        tipBox.innerHTML = `🔍 <strong>${escapeHtml(key)} 的作用</strong>：${KEYWORD_TIPS[key]}`;
+        // 同步闪一下对应的变量卡
+        const card = document.getElementById(`vc-${key}`);
+        if (card) {
+          card.classList.add('changed');
+          setTimeout(() => renderCurrentStep(), 700);
+        }
+      });
+    }
+
+    function renderFullCode() {
+      const container = document.getElementById('full-code-view');
+      container.innerHTML = FULL_SOURCE_LINES.map((raw, idx) => {
+        const ln = idx + 1;
+        return `<div class="code-line"><span class="code-ptr"></span><span class="code-ln">${ln}</span><span>${highlightCppLine(raw, false)}</span></div>`;
+      }).join('');
+    }
+
+    // ==================== 4. 动态 SVG 倒推链条渲染 ====================
+    function renderCatSvg(step, n, rem) {
+      const svg = document.getElementById('cat-svg');
+      const boxW = 160;
+      const boxH = 112;
+      const gap = 74;
+      const totalW = n * boxW + (n - 1) * gap;
+      const startX = Math.max(24, (680 - totalW) / 2);
+      const y = 66;
+
+      let parts = [];
+      parts.push(`
+        <defs>
+          <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+          </marker>
+          <marker id="arr-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+          <marker id="arr-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+      `);
+
+      // 顶部倒推方向提示
+      parts.push(`<text x="340" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">◀── 倒推方向：从第 ${n} 只小猫倒推回第 1 只小猫（每次扔掉 rem = ${rem} 条）</text>`);
+
+      // 画从右到左的倒推箭头 (cat+1 -> cat)
+      for (let c = 1; c < n; c++) {
+        const leftX = startX + (c - 1) * (boxW + gap) + boxW;
+        const rightX = startX + c * (boxW + gap);
+        const midX = (leftX + rightX) / 2;
+        const midY = y + boxH / 2;
+
+        const isCurrentArrow = step.arrowInfo && step.arrowInfo.toCat === c;
+        let stroke = '#cbd5e1';
+        let marker = 'url(#arr-idle)';
+        let strokeW = 2.5;
+        if (isCurrentArrow) {
+          stroke = step.arrowInfo.ok ? '#15803d' : '#dc2626';
+          marker = step.arrowInfo.ok ? 'url(#arr-ok)' : 'url(#arr-fail)';
+          strokeW = 4;
+        } else if (step.nodes[c - 1].status === 'ok') {
+          stroke = '#15803d';
+          marker = 'url(#arr-ok)';
+          strokeW = 3;
+        }
+
+        parts.push(`<line x1="${rightX - 4}" y1="${midY}" x2="${leftX + 6}" y2="${midY}" stroke="${stroke}" stroke-width="${strokeW}" marker-end="${marker}" />`);
+
+        if (isCurrentArrow) {
+          const badgeFill = step.arrowInfo.ok ? '#dcfce7' : '#fee2e2';
+          const badgeStroke = step.arrowInfo.ok ? '#86efac' : '#fca5a5';
+          const badgeText = step.arrowInfo.ok ? '#15803d' : '#b91c1c';
+          parts.push(`<rect x="${midX - 66}" y="${y + boxH + 14}" width="132" height="28" rx="8" fill="${badgeFill}" stroke="${badgeStroke}" />`);
+          parts.push(`<text x="${midX}" y="${y + boxH + 33}" text-anchor="middle" font-size="12" font-weight="700" fill="${badgeText}">${escapeHtml(step.arrowInfo.expr)}</text>`);
+        }
+      }
+
+      // 画每只猫的卡片（1 在最左，n 在最右）
+      for (let i = 0; i < n; i++) {
+        const node = step.nodes[i];
+        const x = startX + i * (boxW + gap);
+        const isActive = step.activeCat === node.cat;
+
+        let fill = '#ffffff';
+        let stroke = '#cbd5e1';
+        let statusLabel = '待倒推';
+        let statusColor = '#64748b';
+
+        if (node.status === 'checking') {
+          fill = '#fffbeb';
+          stroke = '#f59e0b';
+          statusLabel = '整除检查中';
+          statusColor = '#b45309';
+        } else if (node.status === 'ok') {
+          fill = '#f0fdf4';
+          stroke = '#22c55e';
+          statusLabel = node.cat === n ? `起点(拿${step.vars.last_share}条)` : '整除通过 ✓';
+          statusColor = '#15803d';
+        } else if (node.status === 'fail') {
+          fill = '#fef2f2';
+          stroke = '#ef4444';
+          statusLabel = '除不尽 ✗ break';
+          statusColor = '#b91c1c';
+        }
+
+        if (step.line === 35 && node.cat === 1) {
+          statusLabel = '最小答案 ✓ return';
+        }
+
+        parts.push(`<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 3.5 : 2}" />`);
+        parts.push(`<text x="${x + boxW / 2}" y="${y + 24}" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2937">🐱 第 ${node.cat} 只小猫</text>`);
+
+        const bigVal = node.fishBefore !== null ? `${node.fishBefore} 条鱼` : '?';
+        parts.push(`<text x="${x + boxW / 2}" y="${y + 58}" text-anchor="middle" font-size="22" font-weight="800" fill="${node.status === 'fail' ? '#b91c1c' : '#1e293b'}">${bigVal}</text>`);
+
+        parts.push(`<text x="${x + boxW / 2}" y="${y + 80}" text-anchor="middle" font-size="11.5" fill="#475569">${escapeHtml(node.note || '分鱼前总数')}</text>`);
+        parts.push(`<text x="${x + boxW / 2}" y="${y + 100}" text-anchor="middle" font-size="12" font-weight="700" fill="${statusColor}">${escapeHtml(statusLabel)}</text>`);
+      }
+
+      svg.innerHTML = parts.join('');
+    }
+
+    // ==================== 5. 播放器状态与交互控制 ====================
+    let currentCaseKey = 'sample2';
+    let traceData = buildTrace(CASES[currentCaseKey].n, CASES[currentCaseKey].rem);
+    let stepIndex = 0;
+    let playTimer = null;
+
+    const STORAGE_KEY = 'b3925_interactive_tutor_v1';
+    let progress = { watchedDemo: false, q1: false, q2: false, q3: false };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      progress = { ...progress, ...saved };
+    } catch (_) {}
+
+    function saveProgress() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (_) {}
+      updateNavStatus();
+    }
+
+    function updateNavStatus() {
+      document.getElementById('tab-stage').classList.toggle('done', progress.watchedDemo);
+      const count = [progress.q1, progress.q2, progress.q3].filter(Boolean).length;
+      document.getElementById('tab-mastery').classList.toggle('done', count === 3);
+      document.getElementById('mastery-status').textContent = `已核对通过：${count} / 3 题`;
+    }
+
+    function stopAutoPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      document.getElementById('btn-play').textContent = '▶ 自动播放';
+    }
+
+    function renderCurrentStep() {
+      const { steps, roundStarts } = traceData;
+      const step = steps[stepIndex];
+      const cfg = CASES[currentCaseKey];
+
+      document.getElementById('case-title').textContent = cfg.label;
+      document.getElementById('step-counter').textContent = `第 ${stepIndex + 1} / ${steps.length} 步`;
+      document.getElementById('btn-prev').disabled = stepIndex === 0;
+      document.getElementById('btn-next').disabled = stepIndex === steps.length - 1;
+
+      if (stepIndex === steps.length - 1 && !progress.watchedDemo) {
+        progress.watchedDemo = true;
+        saveProgress();
+      }
+
+      // 阶段徽章
+      const pill = document.getElementById('phase-pill');
+      pill.className = 'pill';
+      if (step.phase === 'outer') { pill.classList.add('pill-outer'); pill.textContent = `外层试探 · 第 ${step.round} 轮`; }
+      else if (step.phase === 'inner') { pill.classList.add('pill-inner'); pill.textContent = `内层倒推 · cat = ${step.vars.cat}`; }
+      else if (step.phase === 'fail') { pill.classList.add('pill-fail'); pill.textContent = '本轮失败 · 触发 break'; }
+      else { pill.classList.add('pill-ok'); pill.textContent = '全部通过 · 触发 return'; }
+
+      // 更新 4 张变量卡
+      const varNames = ['last_share', 'fish', 'cat', 'ok'];
+      varNames.forEach((name) => {
+        const card = document.getElementById(`vc-${name}`);
+        const valEl = document.getElementById(`vv-${name}`);
+        const diffEl = document.getElementById(`vd-${name}`);
+        const val = step.vars[name];
+        const prev = step.prevVars[name];
+
+        card.className = 'var-card';
+        if (step.changed.includes(name)) card.classList.add('changed');
+        if (name === 'ok' && val === true) card.classList.add('status-ok');
+        if (name === 'ok' && val === false) card.classList.add('status-fail');
+
+        valEl.textContent = val === null ? '—' : String(val);
+        if (step.changed.includes(name) && prev !== null && prev !== val) {
+          diffEl.textContent = `变化：${prev} → ${val}`;
+        } else if (name === 'last_share') {
+          diffEl.textContent = `正在试探第 ${val} 种可能`;
+        } else if (name === 'fish') {
+          diffEl.textContent = val === null ? '等待第 20 行计算' : '当前倒推总鱼数';
+        } else if (name === 'cat') {
+          diffEl.textContent = val === null ? '当前不在内层循环' : `倒推第 ${val} 只猫`;
+        } else if (name === 'ok') {
+          diffEl.textContent = val === null ? '等待第 21 行重置' : (val ? '通行证有效' : '已标记失败');
+        }
+      });
+
+      // 更新 SVG
+      renderCatSvg(step, cfg.n, cfg.rem);
+
+      // 更新白话讲解
+      const narBox = document.getElementById('narration-box');
+      narBox.className = 'narration';
+      if (step.phase === 'fail') narBox.classList.add('state-fail');
+      else if (step.phase === 'ok') narBox.classList.add('state-ok');
+      else if (step.phase === 'inner') narBox.classList.add('state-inner');
+      document.getElementById('narration-title').textContent = step.title;
+      document.getElementById('narration-text').textContent = step.text;
+
+      // 更新代码高亮行
+      document.querySelectorAll('#code-view .code-line').forEach((el) => {
+        const ln = Number(el.getAttribute('data-line'));
+        el.classList.remove('active', 'line-fail', 'line-ok');
+        document.getElementById(`ptr-${ln}`).textContent = '';
+        if (ln === step.line || (step.line === 27 && ln === 28) || (step.line === 35 && ln === 34)) {
+          el.classList.add('active');
+          if (step.phase === 'fail') el.classList.add('line-fail');
+          if (step.phase === 'ok') el.classList.add('line-ok');
+          if (ln === step.line) document.getElementById(`ptr-${ln}`).textContent = '▶';
+        }
+      });
+
+      // 更新外层轮次跳转条
+      const bar = document.getElementById('attempts-bar');
+      bar.innerHTML = `<span class="muted-note">快速跳转轮次：</span>` + roundStarts.map((r) => {
+        const isCur = r.round === step.round;
+        let cls = 'attempt-tag';
+        let icon = '…';
+        if (isCur) cls += ' current';
+        else if (r.round < step.round && r.status === 'failed') { cls += ' failed'; icon = '✗ break'; }
+        else if (r.status === 'passed' && stepIndex === steps.length - 1) { cls += ' passed'; icon = `✓ ${r.finalFish}`; }
+        else if (r.status === 'failed') { icon = '试探'; }
+        else if (r.status === 'passed') { icon = '试探'; }
+        return `<button class="${cls}" data-jump="${r.stepIndex}">last_share=${r.round} (${isCur ? '当前' : icon})</button>`;
+      }).join('');
+    }
+
+    function switchCase(caseKey) {
+      stopAutoPlay();
+      currentCaseKey = caseKey;
+      traceData = buildTrace(CASES[caseKey].n, CASES[caseKey].rem);
+      stepIndex = 0;
+      document.querySelectorAll('.case-group .chip-btn').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-case') === caseKey);
+      });
+      renderCurrentStep();
+    }
+
+    // 绑定控制按钮
+    document.querySelectorAll('.case-group .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchCase(btn.getAttribute('data-case')));
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      stopAutoPlay();
+      if (stepIndex > 0) { stepIndex--; renderCurrentStep(); }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      stopAutoPlay();
+      if (stepIndex < traceData.steps.length - 1) { stepIndex++; renderCurrentStep(); }
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      stopAutoPlay();
+      stepIndex = 0;
+      renderCurrentStep();
+    });
+
+    document.getElementById('btn-next-round').addEventListener('click', () => {
+      stopAutoPlay();
+      const curRound = traceData.steps[stepIndex].round;
+      const next = traceData.roundStarts.find(r => r.round > curRound);
+      if (next) {
+        stepIndex = next.stepIndex;
+        renderCurrentStep();
+      } else {
+        stepIndex = traceData.steps.length - 1;
+        renderCurrentStep();
+      }
+    });
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (playTimer) {
+        stopAutoPlay();
+        return;
+      }
+      if (stepIndex >= traceData.steps.length - 1) stepIndex = 0;
+      document.getElementById('btn-play').textContent = '⏸ 暂停播放';
+      const ms = Number(document.getElementById('speed-range').value);
+      playTimer = setInterval(() => {
+        if (stepIndex < traceData.steps.length - 1) {
+          stepIndex++;
+          renderCurrentStep();
+        } else {
+          stopAutoPlay();
+        }
+      }, ms);
+    });
+
+    document.getElementById('speed-range').addEventListener('input', () => {
+      if (playTimer) {
+        stopAutoPlay();
+        document.getElementById('btn-play').click();
+      }
+    });
+
+    document.getElementById('attempts-bar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump]');
+      if (!btn) return;
+      stopAutoPlay();
+      stepIndex = Number(btn.getAttribute('data-jump'));
+      renderCurrentStep();
+    });
+
+    // 键盘快捷键（仅在非输入框时响应）
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('panel-stage').classList.contains('active')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); document.getElementById('btn-next').click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); document.getElementById('btn-prev').click(); }
+      else if (e.key === ' ') { e.preventDefault(); document.getElementById('btn-play').click(); }
+    });
+
+    // ==================== 6. 顶栏自由导航 ====================
+    function openTab(tabName) {
+      stopAutoPlay();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabName));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tabName}`));
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => openTab(btn.getAttribute('data-tab')));
+    });
+
+    // ==================== 7. 单元 2：预测互动与反例实验器 ====================
+    document.getElementById('btn-check-pred').addEventListener('click', () => {
+      const picked = document.querySelector('input[name="pred1"]:checked');
+      const fb = document.getElementById('pred-feedback');
+      fb.className = 'feedback-box show';
+      if (!picked) {
+        fb.classList.add('info');
+        fb.textContent = '请先选一个选项再提交哦！';
+        return;
+      }
+      if (picked.value === 'a') {
+        fb.classList.add('ok');
+        fb.innerHTML = '✅ <strong>完全正确！</strong>因为 7 % 2 = 1 ≠ 0，内层执行 <span class="inline-code">ok = false; break;</span> 只会跳出内层循环；随后第 33 行 <span class="inline-code">if (ok)</span> 不成立，外层就会执行 <span class="inline-code">last_share++</span>，继续试探 <span class="inline-code">last_share = 3</span>。';
+      } else if (picked.value === 'b') {
+        fb.classList.add('err');
+        fb.innerHTML = '❌ <strong>把 break 和 return 混在一起啦！</strong>第 28 行的 <span class="inline-code">break;</span> 在<strong>内层</strong>循环里，它只会跳出内层，不会结束 <span class="inline-code">solve()</span>；只有第 35 行的 <span class="inline-code">return;</span> 才会直接结束整个函数。';
+      } else {
+        fb.classList.add('err');
+        fb.innerHTML = '❌ <strong>注意整除条件！</strong>7 除以 2 商 3 余 1，并不是 0，所以 <span class="inline-code">7 % 2 != 0</span> 为真，会立刻触发 <span class="inline-code">ok = false; break;</span>，不会执行第 30 行。';
+      }
+    });
+
+    document.getElementById('btn-jump-round2').addEventListener('click', () => {
+      openTab('stage');
+      if (currentCaseKey !== 'sample2') switchCase('sample2');
+      const r2 = traceData.roundStarts.find(r => r.round === 2);
+      if (r2) { stepIndex = r2.stepIndex; renderCurrentStep(); }
+    });
+
+    function runExperiment(mode) {
+      const n = 3, rem = 1;
+      const lines = [];
+      let okOutside = true;
+
+      for (let last_share = 1; last_share <= 12; last_share++) {
+        let fish = last_share * n + rem;
+        let ok = mode === 'ok-outside' ? okOutside : true;
+        for (let cat = n - 1; cat >= 1; cat--) {
+          if (fish % (n - 1) !== 0) {
+            ok = false;
+            if (mode === 'ok-outside') okOutside = false;
+            break;
+          }
+          fish = (fish / (n - 1)) * n + rem;
+        }
+        if (ok) {
+          lines.push(`last_share = ${String(last_share).padStart(2, ' ')} -> 倒推成功！cout 输出: ${fish}`);
+          if (mode === 'normal') {
+            lines.push(`>>> 执行 return; 立刻结束 solve()，程序停机！`);
+            break;
+          } else if (mode === 'outer-break') {
+            lines.push(`>>> 执行外层 break; 跳出外层 for，下面没代码，solve() 也结束了！`);
+            break;
+          } else if (mode === 'no-return') {
+            lines.push(`    (没有 return，外层 for(;;) 根本停不下来，继续试下一个...)`);
+          }
+        } else {
+          const reason = (mode === 'ok-outside' && (last_share === 3 || last_share === 7 || last_share === 11))
+            ? `其实算出了 ${fish}，但 ok 还是 false，被跳过了！`
+            : `中途除不尽，ok = false`;
+          lines.push(`last_share = ${String(last_share).padStart(2, ' ')} -> ${reason}`);
+        }
+      }
+      if (mode === 'no-return' || mode === 'ok-outside') {
+        lines.push('...（外层 for 没有结束条件，后面还会一直跑到超时 TLE！）');
+      }
+
+      document.getElementById('exp-output').textContent = lines.join('\n');
+      const explains = {
+        normal: '✅ 正常代码：第 35 行的 <strong>return;</strong> 就是外层 <code>for (;; )</code> 的总刹车，找到最小答案 25 后立刻停机。',
+        'no-return': '⚠️ 反例 1：删掉 <strong>return;</strong> 后，外层没有结束条件，程序会不断输出 25、52、79… 直到超时（TLE）。',
+        'ok-outside': '⚠️ 反例 2：把 <strong>bool ok = true;</strong> 放外层外面，第 1 轮失败把 <code>ok</code> 变成 <code>false</code> 后再也没重置，连正确答案 25 都被跳过！',
+        'outer-break': '💡 小思考：第 35 行位于<strong>外层</strong>循环里，把 <code>return;</code> 换成 <code>break;</code> 也能跳出外层并结束（因为外层后面没代码了）。写成 <code>return;</code> 语义更直接——“答案已找到，立刻交卷”。'
+      };
+      document.getElementById('exp-explain').innerHTML = explains[mode];
+    }
+
+    document.querySelectorAll('#exp-btns .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#exp-btns .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        runExperiment(btn.getAttribute('data-exp'));
+      });
+    });
+
+    // ==================== 8. 单元 4：三类掌握验收 ====================
+    // 验收 1：N=3, rem=2 -> last_share=1: fish=5, cat=2 fail; last_share=2: 8 -> 14 -> 23
+    document.getElementById('btn-q1').addEventListener('click', () => {
+      const f1 = Number(document.getElementById('q1-fish1').value);
+      const c1 = document.getElementById('q1-cat1').value;
+      const ak = Number(document.getElementById('q1-ans-k').value);
+      const af = Number(document.getElementById('q1-ans-fish').value);
+      const fb = document.getElementById('fb-q1');
+      fb.className = 'feedback-box show';
+
+      const errs = [];
+      if (f1 !== 5) errs.push(`① 中 last_share = 1 时，fish = 1 × 3 + 2 应为 5（注意加上扔掉的 rem = 2）。`);
+      if (c1 !== '2') errs.push(`① 中 5 % (3 - 1) = 5 % 2 = 1 ≠ 0，所以刚进入内层 cat = 2（第 2 只猫）时就会触发 break。`);
+      if (ak !== 2) errs.push(`② 中 last_share = 2 时，第 3 只猫前 2 × 3 + 2 = 8，8 ÷ 2 × 3 + 2 = 14，14 ÷ 2 × 3 + 2 = 23 全部整除，所以第一个成功的 last_share 是 2。`);
+      if (af !== 23) errs.push(`② 中当 last_share = 2 时，倒推两步得到 8 → 14 → 23，最终输出应为 23。`);
+
+      if (errs.length === 0) {
+        fb.classList.add('ok');
+        fb.innerHTML = '🎉 <strong>验收 1 通过！</strong>完整参考过程：<code>last_share=1</code> → 5（<code>cat=2</code> 时 <code>5%2≠0</code> 触发 <code>break</code>）；<code>last_share=2</code> → 第3只前 8 → 第2只前 14 → 第1只前 23，<code>ok=true</code> 触发 <code>return</code> 输出 <strong>23</strong>。';
+        progress.q1 = true;
+        saveProgress();
+      } else {
+        fb.classList.add('err');
+        fb.innerHTML = `❌ <strong>还有 ${errs.length} 处可以再算一遍：</strong><ul class="checklist">${errs.map(e => `<li>${e}</li>`).join('')}</ul>`;
+      }
+    });
+
+    document.getElementById('btn-q1-back').addEventListener('click', () => openTab('stage'));
+
+    // 验收 2：关键条件解释
+    document.getElementById('btn-q2').addEventListener('click', () => {
+      const picked = document.querySelector('input[name="q2a"]:checked');
+      const openText = document.getElementById('q2-open').value.trim();
+      const fb = document.getElementById('fb-q2');
+      fb.className = 'feedback-box show';
+
+      if (!picked) {
+        fb.classList.add('info');
+        fb.textContent = '请先完成 2A 判断题再提交。';
+        return;
+      }
+
+      if (picked.value !== 'loop') {
+        fb.classList.add('err');
+        fb.innerHTML = '❌ <strong>2A 选错啦！</strong>提示：想想 <code>last_share = 1</code> 失败把 <code>ok</code> 变成 <code>false</code> 后，如果循环里没有重新执行 <code>ok = true;</code>，到 <code>last_share = 3</code> 时 <code>if (ok)</code> 还能成立吗？可以点击右侧按钮去「出口对比」看反例 2 的真实输出！';
+        return;
+      }
+
+      if (openText.length < 8) {
+        fb.classList.add('info');
+        fb.innerHTML = '✅ 2A 正确！请再把 <strong>2B 的理由</strong>写完整（至少写一句自己的解释），再对照下面的核对要点。';
+        return;
+      }
+
+      fb.classList.add('ok');
+      fb.innerHTML = `✅ <strong>2A 正确！2B 为开放解释题（需人工对照，不做机械关键词打分），请对照以下 3 条要点检查你的解释是否说清：</strong>
+        <ul class="checklist">
+          <li><strong>为什么不用写结束条件</strong>：因为不知道最小解对应的 <code>last_share</code> 有多大，且只要存在合法解，第 35 行的 <code>return;</code> 就会直接终止整个函数（充当出口）。</li>
+          <li><strong>为什么是“最少”</strong>：<code>last_share</code> 是从 1 开始每次加 1 从小到大试探的，而且 <code>last_share</code> 越大、倒推出来的初始总鱼数也严格越大。</li>
+          <li><strong>所以</strong>：第一个通过全部整除检查并触发 <code>return;</code> 的解，一定是最小的初始鱼数。</li>
+        </ul>`;
+      progress.q2 = true;
+      saveProgress();
+    });
+
+    document.getElementById('btn-q2-exp').addEventListener('click', () => {
+      openTab('compare');
+      document.querySelector('#exp-btns [data-exp="ok-outside"]').click();
+    });
+
+    // 验收 3：核心代码应用
+    function normCode(s) {
+      return s.trim().replace(/\s+/g, ' ').replace(/\s*;\s*$/, ';');
+    }
+
+    document.getElementById('btn-q3').addEventListener('click', () => {
+      const b1 = normCode(document.getElementById('q3-blank1').value);
+      const b2 = normCode(document.getElementById('q3-blank2').value);
+      const b3 = normCode(document.getElementById('q3-blank3').value);
+      const reason = document.getElementById('q3-reason').value.trim();
+      const fb = document.getElementById('fb-q3');
+      fb.className = 'feedback-box show';
+
+      const errs = [];
+      if (!/^bool\s+ok\s*=\s*(true|1)\s*;?$/.test(b1) && !/^ok\s*=\s*(true|1)\s*;?$/.test(b1)) {
+        errs.push('① 空应把本轮通行证重置为真，例如 <code>bool ok = true;</code>。');
+      }
+      if (/^return\b/.test(b2)) {
+        errs.push('② 空绝对不能写 <code>return;</code>！那样第一轮失败就会直接结束程序，永远试不到后面的 <code>last_share</code>；这里应写 <code>break;</code> 只退出内层循环。');
+      } else if (!/^break\s*;?$/.test(b2)) {
+        errs.push('② 空需要立刻跳出内层小猫循环，应写 <code>break;</code>。');
+      }
+      if (!/^(return|break)\s*;?$/.test(b3)) {
+        errs.push('③ 空需要终止外层 <code>for (;; )</code>，推荐写 <code>return;</code>（在此处外层后面无其他语句，写 <code>break;</code> 也可结束循环）。');
+      }
+
+      if (errs.length > 0) {
+        fb.classList.add('err');
+        fb.innerHTML = `❌ <strong>代码填空有 ${errs.length} 处需要修改：</strong><ul class="checklist">${errs.map(e => `<li>${e}</li>`).join('')}</ul>`;
+        return;
+      }
+
+      if (reason.length < 6) {
+        fb.classList.add('info');
+        fb.innerHTML = '✅ 三个代码空都填对啦！再补一句「为什么第②空不能写成 <code>return;</code>」的理由即可完成本题。';
+        return;
+      }
+
+      const b3Note = /^break\s*;?$/.test(b3)
+        ? '（注：第③空你写了 <code>break;</code>，因为它在外层循环里且后面没有其他代码，等价有效；原代码 <code>main.cpp</code> 写成 <code>return;</code>。）'
+        : '';
+      fb.classList.add('ok');
+      fb.innerHTML = `🎉 <strong>验收 3 规则核对通过！</strong>${b3Note}<br />理由参考对照：第②空处在<strong>内层循环</strong>里，表示当前这一个 <code>last_share</code> 试探失败；如果写成 <code>return;</code> 会直接杀掉整个 <code>solve()</code>，连后面的 <code>last_share</code> 都不试了，什么也输出不了。`;
+      progress.q3 = true;
+      saveProgress();
+    });
+
+    document.getElementById('btn-copy-report').addEventListener('click', () => {
+      const report = [
+        '【B3925 小猫分鱼 · 验收作答记录】',
+        `1. 新例推演 (N=3, rem=2): last_share=1 时 fish=${document.getElementById('q1-fish1').value || '(未填)'}, 失败 cat=${document.getElementById('q1-cat1').value || '(未选)'}; 最小合法 last_share=${document.getElementById('q1-ans-k').value || '(未填)'}, 输出 fish=${document.getElementById('q1-ans-fish').value || '(未填)'}`,
+        `2. 关键条件解释: 2A=${(document.querySelector('input[name="q2a"]:checked') || {}).value || '(未选)'}; 2B理由=${document.getElementById('q2-open').value.trim() || '(未填)'}`,
+        `3. 核心代码应用: ①=${document.getElementById('q3-blank1').value.trim() || '(未填)'} | ②=${document.getElementById('q3-blank2').value.trim() || '(未填)'} | ③=${document.getElementById('q3-blank3').value.trim() || '(未填)'} | 理由=${document.getElementById('q3-reason').value.trim() || '(未填)'}`
+      ].join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(report).then(() => {
+          alert('已复制全部作答到剪贴板，可以直接发给老师或 AI 评阅！');
+        }).catch(() => prompt('请手动复制以下作答：', report));
+      } else {
+        prompt('请手动复制以下作答：', report);
+      }
+    });
+
+    // ==================== 9. 初始化 ====================
+    renderSolveCode();
+    renderFullCode();
+    renderCurrentStep();
+    runExperiment('normal');
+    updateNavStatus();
+  </script>
+</body>
+</html>
